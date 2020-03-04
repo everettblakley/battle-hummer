@@ -4,7 +4,7 @@ CXX_WARN_FLAGS=-Wall
 
 SRC_DIR = src
 
-TARGET_DIR = .
+TARGET_DIR = ./
 
 SRC_INCLUDE = include
 INCLUDE = -I/${SRC_INCLUDE} -I/usr/include/
@@ -22,9 +22,9 @@ all: $(TARGET)
 	$(CXX) $(CXX_FLAGS) -c $< $(LIBRARIES) -o $@ $(LIBDIR)
 
 $(TARGET): $(SRC_DIR)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(LIBDIR) ./src/car.o $(LIBRARIES) \
+	$(CXX) $(CXXFLAGS) -o $(TARGET) $(LIBDIR) $(LIBRARIES) $^ \
 	$(SRC_DIR)/*.cpp
 
 .PHONY: clean
 clean:
-	rm -rf *~ ./*.o $(TARGET)
+	rm -rf *~ $(SRC_DIR)/*.o $(TARGET)

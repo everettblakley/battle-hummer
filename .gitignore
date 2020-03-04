@@ -1,0 +1,15 @@
+# Ignore all vscode directories
+**/.vscode
+
+# Ignore all
+*
+
+# Unignore all with extensions
+!*.*
+
+# Unignore all dirs
+!*/
+
+# Ignore object fiels
+**/*.o
+**/*.a
