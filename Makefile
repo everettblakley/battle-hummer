@@ -10,6 +10,10 @@ TARGET   := program
 INCLUDE  := -Iinclude/ -I/usr/include/
 SRC      :=                      \
    $(wildcard src/*.cpp)         \
+	 $(wildcard src/streets/*.cpp) \
+
+# Files to exclude from SRC to compile all
+SRC := $(filter-out src/streets/streetsTest.cpp, $(SRC))
 
 OBJECTS  := $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 
@@ -23,6 +27,18 @@ $(OBJ_DIR)/%.o: %.cpp
 $(APP_DIR)/$(TARGET): $(OBJECTS)
 	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(TARGET) $^ $(LDFLAGS)
+
+# Target to build the streets program
+STREETS_DIR     := src/streets
+STREETS_TARGET  := streets
+STREETS_SRC     := $(wildcard $(STREETS_DIR)/*.cpp)
+STREETS_OBJS    := $(STREETS_SRC:%.cpp=$(OBJ_DIR)/%.o)
+$(APP_DIR)/$(STREETS_TARGET): $(STREETS_OBJS)
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(STREETS_TARGET) $^ $(LDFLAGS)
+	
+streets: build $(APP_DIR)/$(STREETS_TARGET)
+	$(APP_DIR)/$(STREETS_TARGET)
 
 .PHONY: all build clean debug release
 
