@@ -1,30 +1,41 @@
-CXX=g++
-CXX_LANG_FLAGS=-std=c++0x
-CXX_WARN_FLAGS=-Wall
+# Credit to http://www.partow.net/programming/makefile/index.html for the Makefile
 
-SRC_DIR = src
+CXX      := -g++
+CXXFLAGS := -Wall -Wextra 
+LDFLAGS  := -L/usr/lib -lstdc++ -lm -lX11 -lXi -lXmu -lglut -lGL -lGLU
+BUILD    := ./build
+OBJ_DIR  := $(BUILD)/objects
+APP_DIR  := $(BUILD)/output
+TARGET   := program
+INCLUDE  := -Iinclude/ -I/usr/include/
+SRC      :=                      \
+   $(wildcard src/*.cpp)         \
 
-TARGET_DIR = ./
+OBJECTS  := $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 
-SRC_INCLUDE = include
-INCLUDE = -I/${SRC_INCLUDE} -I/usr/include/
-LIBDIR  = -L/usr/lib/
-LIBRARIES = -lX11 -lXi -lXmu -lglut -lGL -lGLU -lm
+all: build $(APP_DIR)/$(TARGET)
+	$(APP_DIR)/$(TARGET)
 
-CXXFLAGS= $(CXX_LANG_FLAGS) $(CXX_WARN_FLAGS) $(INCLUDE)
+$(OBJ_DIR)/%.o: %.cpp
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) $(INCLUDE) -c $< -o $@ $(LDFLAGS)
 
-TARGET = ./car
+$(APP_DIR)/$(TARGET): $(OBJECTS)
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(TARGET) $^ $(LDFLAGS)
 
-all: $(TARGET)
-	$(TARGET)
+.PHONY: all build clean debug release
 
-%.o: %.cpp
-	$(CXX) $(CXX_FLAGS) -c $< $(LIBRARIES) -o $@ $(LIBDIR)
+build:
+	@mkdir -p $(APP_DIR)
+	@mkdir -p $(OBJ_DIR)
 
-$(TARGET): $(SRC_DIR)
-	$(CXX) $(CXXFLAGS) -o $(TARGET) $(LIBDIR) $(LIBRARIES) $^ \
-	$(SRC_DIR)/*.cpp
+debug: CXXFLAGS += -DDEBUG -g
+debug: all
 
-.PHONY: clean
+release: CXXFLAGS += -O2
+release: all
+
 clean:
-	rm -rf *~ $(SRC_DIR)/*.o $(TARGET)
+	-@rm -rvf $(OBJ_DIR)/*
+	-@rm -rvf $(APP_DIR)/*
