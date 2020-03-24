@@ -40,6 +40,18 @@ $(APP_DIR)/$(STREETS_TARGET): $(STREETS_OBJS)
 streets: build $(APP_DIR)/$(STREETS_TARGET)
 	$(APP_DIR)/$(STREETS_TARGET)
 
+# Target to build the viewing test program
+VIEWING_DIR 		:= src/viewing
+VIEWING_TARGET 	:= viewing
+VIEWING_SRC 		:= $(wildcard $(VIEWING_DIR)/*.cpp)
+VIEWING_OBJS 		:= $(VIEWING_SRC:%.cpp=$(OBJ_DIR)/%.o)
+$(APP_DIR)/$(VIEWING_TARGET): $(VIEWING_OBJS)
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(VIEWING_TARGET) $^ $(LDFLAGS)
+
+viewing: build $(APP_DIR)/$(VIEWING_TARGET)
+	$(APP_DIR)/$(VIEWING_TARGET)
+
 .PHONY: all build clean debug release
 
 build:
