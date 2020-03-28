@@ -16,6 +16,20 @@
 using namespace std;
 
 static float eye[3] = {0.0, 10.0, 20.0f};
+static float lookat[3] = {0.0, 0.0, 0.0};
+
+int WindowWidth = 500;
+int WindowHeight = 500;
+
+void setProjection(void)
+{
+  glMatrixMode(GL_PROJECTION);
+  glLoadIdentity();
+  gluPerspective(45.0f, (GLfloat) WindowWidth / (GLfloat) WindowWidth, 0.1f, 100.0f);
+  gluLookAt(eye[0], eye[1], eye[2],
+            lookat[0], lookat[1], lookat[2],
+            0.0, 1.0, 0.0);
+}
 
 void display(void)
 {
@@ -124,6 +138,8 @@ void display(void)
  
   glFlush();
   glutSwapBuffers();  // Swap the front and back frame buffers (double buffering)
+
+  setProjection();
 }
 
 void init(void)
@@ -153,31 +169,31 @@ void showEye(void)
 
 void specialKeyControl(int key, int x, int y)
 {
-  float movement = 5.0f;
+  float movement = 2.0f;
   switch (key)
   {
     case 101:
       printf("Move forward\n");
-      eye[2] += movement;
-      glutPostRedisplay();
+      eye[2] -= movement;
+      lookat[2] -= movement;
       showEye();
       break;
     case 103:
       printf("Move backward\n");
-      eye[2] -= movement;
-      glutPostRedisplay();
+      eye[2] += movement;
+      lookat[2] += movement;
       showEye();
       break;
     case 100:
       printf("Move left\n");
       eye[0] -= movement;
-      glutPostRedisplay();
+      lookat[0] -= movement;
       showEye();
       break;
     case 102:
       printf("Move right\n");
       eye[0] += movement;
-      glutPostRedisplay();
+      lookat[0] += movement;
       showEye();
       break;
     default:
@@ -207,13 +223,10 @@ void reshape(int w, int h)
   /* Set the view port */
   glViewport(0, 0, w, h);
 
-  /* Projection transformation */
-  glMatrixMode(GL_PROJECTION);
-  glLoadIdentity();
-  gluPerspective(45.0f, (GLfloat) w / (GLfloat) h, 0.1f, 100.0f);
-  gluLookAt(eye[0], eye[1], eye[2],
-            0.0, 0.0, 0.0,
-            0.0, 1.0, 0.0);
+  WindowWidth = w;
+  WindowHeight = h;
+
+  setProjection();
 }
 
 int main(int argc, char **argv)
@@ -223,7 +236,7 @@ int main(int argc, char **argv)
   int initial_width = glutGet(GLUT_WINDOW_WIDTH) | 500;
   int initial_height = glutGet(GLUT_WINDOW_HEIGHT) | 500;
 
-  glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+  glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB | GLUT_DEPTH);
   glutInitWindowSize(initial_width, initial_height);
   glutInitWindowPosition(200, 200);
   glutCreateWindow(PROGRAM_TITLE);
