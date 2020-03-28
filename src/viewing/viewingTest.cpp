@@ -16,45 +16,35 @@
 #include <GL/glut.h>
 #include <GL/glu.h>
 
+#include "Coordinate.h"
+
 using namespace std;
 
-struct coordinate
-{
-  float x;
-  float y;
-  float z;
-  coordinate() {};
-  coordinate(float _x, float _z, float _y = 1.0f) : x(_x), y(_y), z(_z)
-  {
-  }
-};
+static Coordinate randomPositions[NUMBER_OF_OBJECTS];
 
-static coordinate randomPositions[NUMBER_OF_OBJECTS];
+Coordinate truckPosition = Coordinate(0.0, 0.0);
 
 int GroundSize = 20;
-
 
 int WindowWidth = 500;
 int WindowHeight = 500;
 
-static float aspect = 45.0f;
-static float eye[3] = {0.0, 10.0, 20.0f};
-static float lookat[3] = {0.0, 0.0, 0.0};
+static float fieldOfView = 45.0f;
+Coordinate eyePosition = Coordinate(0.0, 10.0f, 20.0f);
 
 void setProjection(void)
 {
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity();
-  gluPerspective(aspect, (GLfloat) WindowWidth / (GLfloat) WindowWidth, 0.1f, 100.0f);
-  gluLookAt(eye[0], eye[1], eye[2],
-            lookat[0], lookat[1], lookat[2],
+  gluPerspective(fieldOfView, (GLfloat) WindowWidth / (GLfloat) WindowWidth, 0.1f, 100.0f);
+  gluLookAt(eyePosition.x, eyePosition.y, eyePosition.z,
+            truckPosition.x, truckPosition.y, truckPosition.z,
             0.0, 1.0, 0.0);
 }
 
 void drawTruck(void)
 {
-  glBegin(GL_QUADS);
-  glEnd();
+  glutSolidCube(1.0f);
 }
 
 void drawCube(void)
@@ -144,9 +134,8 @@ void drawPyramid(void)
 
 void display(void)
 {
-  // srand(time(NULL));
-  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Clear color and depth buffers
-  glMatrixMode(GL_MODELVIEW);     // To operate on model-view matrix
+  glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+  glMatrixMode(GL_MODELVIEW);
 
   glLoadIdentity();
 
@@ -158,6 +147,11 @@ void display(void)
     glVertex3i(GroundSize, 0, GroundSize);
     glVertex3i(-GroundSize, 0, GroundSize);
   glEnd();
+
+  glColor3f(0.5, 0.5, 0.5);
+  glLoadIdentity();
+  glTranslatef(truckPosition.x, 1.0, truckPosition.z);
+  drawTruck();
 
   for (int i = 0; i < 5; i++)
   {
@@ -204,13 +198,13 @@ void mouseControl(int button, int state, int x, int y)
     case 3:
       if (state == GLUT_DOWN)
       {
-        aspect += 1.0f;
+        fieldOfView += 1.0f;
       }
       break;
     case 4:
       if (state == GLUT_DOWN)
       {
-        aspect -= 1.0f;
+        fieldOfView -= 1.0f;
       }
       break;
     default:
@@ -219,31 +213,26 @@ void mouseControl(int button, int state, int x, int y)
   }
 }
 
-void showEye(void)
-{
-  printf("Eye: %.0f, %.0f, %.0f\n", eye[0], eye[1], eye[2]); 
-}
-
 void specialKeyControl(int key, int x, int y)
 {
   float movement = 2.0f;
   switch (key)
   {
     case GLUT_KEY_UP:
-      eye[2] -= movement;
-      lookat[2] -= movement;
+      eyePosition.z -= movement;
+      truckPosition.z -= movement;
       break;
     case GLUT_KEY_DOWN:
-      eye[2] += movement;
-      lookat[2] += movement;
+      eyePosition.z += movement;
+      truckPosition.z += movement;
       break;
     case GLUT_KEY_LEFT:
-      eye[0] -= movement;
-      lookat[0] -= movement;
+      eyePosition.x -= movement;
+      truckPosition.x -= movement;
       break;
     case GLUT_KEY_RIGHT:
-      eye[0] += movement;
-      lookat[0] += movement;
+      eyePosition.x += movement;
+      truckPosition.x += movement;
       break;
     case GLUT_KEY_F1:
       break;
@@ -274,7 +263,6 @@ void specialKeyControl(int key, int x, int y)
       break;
   }
 }
-
 
 void keyboardControl(unsigned char key, int x, int y)
 {
