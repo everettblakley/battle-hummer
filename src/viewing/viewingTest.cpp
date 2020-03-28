@@ -5,139 +5,176 @@
 */
 
 #define PROGRAM_TITLE "Viewing Test"
+#define NUMBER_OF_OBJECTS 10
 
 #include <iostream>
 #include <stdlib.h>
 #include <stdio.h>
+#include <cstdlib>
+#include <time.h>
 #include <GL/gl.h>
 #include <GL/glut.h>
 #include <GL/glu.h>
 
 using namespace std;
 
-static float eye[3] = {0.0, 10.0, 20.0f};
-static float lookat[3] = {0.0, 0.0, 0.0};
+struct coordinate
+{
+  float x;
+  float y;
+  float z;
+  coordinate() {};
+  coordinate(float _x, float _z, float _y = 1.0f) : x(_x), y(_y), z(_z)
+  {
+  }
+};
+
+static coordinate randomPositions[NUMBER_OF_OBJECTS];
+
+int GroundSize = 20;
+
 
 int WindowWidth = 500;
 int WindowHeight = 500;
+
+static float aspect = 45.0f;
+static float eye[3] = {0.0, 10.0, 20.0f};
+static float lookat[3] = {0.0, 0.0, 0.0};
 
 void setProjection(void)
 {
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity();
-  gluPerspective(45.0f, (GLfloat) WindowWidth / (GLfloat) WindowWidth, 0.1f, 100.0f);
+  gluPerspective(aspect, (GLfloat) WindowWidth / (GLfloat) WindowWidth, 0.1f, 100.0f);
   gluLookAt(eye[0], eye[1], eye[2],
             lookat[0], lookat[1], lookat[2],
             0.0, 1.0, 0.0);
 }
 
+void drawTruck(void)
+{
+  glBegin(GL_QUADS);
+  glEnd();
+}
+
+void drawCube(void)
+{
+  glBegin(GL_QUADS);                // Begin drawing the color cube with 6 quads
+    // Top face (y = 1.0f)
+    // Define vertices in counter-clockwise (CCW) order with normal pointing out
+    glColor3f(0.0f, 1.0f, 0.0f);     // Green
+    glVertex3f( 1.0f, 1.0f, -1.0f);
+    glVertex3f(-1.0f, 1.0f, -1.0f);
+    glVertex3f(-1.0f, 1.0f,  1.0f);
+    glVertex3f( 1.0f, 1.0f,  1.0f);
+
+    // Bottom face (y = -1.0f)
+    glColor3f(1.0f, 0.5f, 0.0f);     // Orange
+    glVertex3f( 1.0f, -1.0f,  1.0f);
+    glVertex3f(-1.0f, -1.0f,  1.0f);
+    glVertex3f(-1.0f, -1.0f, -1.0f);
+    glVertex3f( 1.0f, -1.0f, -1.0f);
+
+    // Front face  (z = 1.0f)
+    glColor3f(1.0f, 0.0f, 0.0f);     // Red
+    glVertex3f( 1.0f,  1.0f, 1.0f);
+    glVertex3f(-1.0f,  1.0f, 1.0f);
+    glVertex3f(-1.0f, -1.0f, 1.0f);
+    glVertex3f( 1.0f, -1.0f, 1.0f);
+
+    // Back face (z = -1.0f)
+    glColor3f(1.0f, 1.0f, 0.0f);     // Yellow
+    glVertex3f( 1.0f, -1.0f, -1.0f);
+    glVertex3f(-1.0f, -1.0f, -1.0f);
+    glVertex3f(-1.0f,  1.0f, -1.0f);
+    glVertex3f( 1.0f,  1.0f, -1.0f);
+
+    // Left face (x = -1.0f)
+    glColor3f(0.0f, 0.0f, 1.0f);     // Blue
+    glVertex3f(-1.0f,  1.0f,  1.0f);
+    glVertex3f(-1.0f,  1.0f, -1.0f);
+    glVertex3f(-1.0f, -1.0f, -1.0f);
+    glVertex3f(-1.0f, -1.0f,  1.0f);
+
+    // Right face (x = 1.0f)
+    glColor3f(1.0f, 0.0f, 1.0f);     // Magenta
+    glVertex3f(1.0f,  1.0f, -1.0f);
+    glVertex3f(1.0f,  1.0f,  1.0f);
+    glVertex3f(1.0f, -1.0f,  1.0f);
+    glVertex3f(1.0f, -1.0f, -1.0f);
+  glEnd();  // End of drawing color-cube
+}
+
+void drawPyramid(void)
+{
+  glBegin(GL_TRIANGLES);           // Begin drawing the pyramid with 4 triangles
+    // Front
+    glColor3f(1.0f, 0.0f, 0.0f);     // Red
+    glVertex3f( 0.0f, 1.0f, 0.0f);
+    glColor3f(0.0f, 1.0f, 0.0f);     // Green
+    glVertex3f(-1.0f, -1.0f, 1.0f);
+    glColor3f(0.0f, 0.0f, 1.0f);     // Blue
+    glVertex3f(1.0f, -1.0f, 1.0f);
+
+    // Right
+    glColor3f(1.0f, 0.0f, 0.0f);     // Red
+    glVertex3f(0.0f, 1.0f, 0.0f);
+    glColor3f(0.0f, 0.0f, 1.0f);     // Blue
+    glVertex3f(1.0f, -1.0f, 1.0f);
+    glColor3f(0.0f, 1.0f, 0.0f);     // Green
+    glVertex3f(1.0f, -1.0f, -1.0f);
+
+    // Back
+    glColor3f(1.0f, 0.0f, 0.0f);     // Red
+    glVertex3f(0.0f, 1.0f, 0.0f);
+    glColor3f(0.0f, 1.0f, 0.0f);     // Green
+    glVertex3f(1.0f, -1.0f, -1.0f);
+    glColor3f(0.0f, 0.0f, 1.0f);     // Blue
+    glVertex3f(-1.0f, -1.0f, -1.0f);
+
+    // Left
+    glColor3f(1.0f,0.0f,0.0f);       // Red
+    glVertex3f( 0.0f, 1.0f, 0.0f);
+    glColor3f(0.0f,0.0f,1.0f);       // Blue
+    glVertex3f(-1.0f,-1.0f,-1.0f);
+    glColor3f(0.0f,1.0f,0.0f);       // Green
+    glVertex3f(-1.0f,-1.0f, 1.0f);
+  glEnd();   // Done drawing the pyramid
+}
+
 void display(void)
 {
+  // srand(time(NULL));
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // Clear color and depth buffers
   glMatrixMode(GL_MODELVIEW);     // To operate on model-view matrix
 
   glLoadIdentity();
 
-   glColor4f((99.0/255.0), (247.0/255.0), (99.0/255.0), 0.01f);
+  glColor4f((99.0/255.0), (247.0/255.0), (99.0/255.0), 0.01f);
 
-    float groundSize = 20.0;
+  glBegin(GL_QUADS);
+    glVertex3i(-GroundSize, 0, -GroundSize);
+    glVertex3i(GroundSize, 0, -GroundSize);
+    glVertex3i(GroundSize, 0, GroundSize);
+    glVertex3i(-GroundSize, 0, GroundSize);
+  glEnd();
 
-    glBegin(GL_QUADS);
-      glVertex3i(-groundSize, 0, -groundSize);
-      glVertex3i(groundSize, 0, -groundSize);
-      glVertex3i(groundSize, 0, groundSize);
-      glVertex3i(-groundSize, 0, groundSize);
-    glEnd();
+  for (int i = 0; i < 5; i++)
+  {
+    glLoadIdentity();
+    glTranslatef(randomPositions[i].x, 1.0f, randomPositions[i].z);
+    drawCube();
+  }
 
-  // Render a color-cube consisting of 6 quads with different colors
-  glLoadIdentity();                 // Reset the model-view matrix
-  glTranslatef(1.5f, 1.0f, 0.0f);  // Move right and into the screen
- 
-   glBegin(GL_QUADS);                // Begin drawing the color cube with 6 quads
-      // Top face (y = 1.0f)
-      // Define vertices in counter-clockwise (CCW) order with normal pointing out
-      glColor3f(0.0f, 1.0f, 0.0f);     // Green
-      glVertex3f( 1.0f, 1.0f, -1.0f);
-      glVertex3f(-1.0f, 1.0f, -1.0f);
-      glVertex3f(-1.0f, 1.0f,  1.0f);
-      glVertex3f( 1.0f, 1.0f,  1.0f);
- 
-      // Bottom face (y = -1.0f)
-      glColor3f(1.0f, 0.5f, 0.0f);     // Orange
-      glVertex3f( 1.0f, -1.0f,  1.0f);
-      glVertex3f(-1.0f, -1.0f,  1.0f);
-      glVertex3f(-1.0f, -1.0f, -1.0f);
-      glVertex3f( 1.0f, -1.0f, -1.0f);
- 
-      // Front face  (z = 1.0f)
-      glColor3f(1.0f, 0.0f, 0.0f);     // Red
-      glVertex3f( 1.0f,  1.0f, 1.0f);
-      glVertex3f(-1.0f,  1.0f, 1.0f);
-      glVertex3f(-1.0f, -1.0f, 1.0f);
-      glVertex3f( 1.0f, -1.0f, 1.0f);
- 
-      // Back face (z = -1.0f)
-      glColor3f(1.0f, 1.0f, 0.0f);     // Yellow
-      glVertex3f( 1.0f, -1.0f, -1.0f);
-      glVertex3f(-1.0f, -1.0f, -1.0f);
-      glVertex3f(-1.0f,  1.0f, -1.0f);
-      glVertex3f( 1.0f,  1.0f, -1.0f);
- 
-      // Left face (x = -1.0f)
-      glColor3f(0.0f, 0.0f, 1.0f);     // Blue
-      glVertex3f(-1.0f,  1.0f,  1.0f);
-      glVertex3f(-1.0f,  1.0f, -1.0f);
-      glVertex3f(-1.0f, -1.0f, -1.0f);
-      glVertex3f(-1.0f, -1.0f,  1.0f);
- 
-      // Right face (x = 1.0f)
-      glColor3f(1.0f, 0.0f, 1.0f);     // Magenta
-      glVertex3f(1.0f,  1.0f, -1.0f);
-      glVertex3f(1.0f,  1.0f,  1.0f);
-      glVertex3f(1.0f, -1.0f,  1.0f);
-      glVertex3f(1.0f, -1.0f, -1.0f);
-   glEnd();  // End of drawing color-cube
- 
-   // Render a pyramid consists of 4 triangles
-   glLoadIdentity();                  // Reset the model-view matrix
-   glTranslatef(-1.5f, 1.0f, 0.0f);  // Move left and into the screen
- 
-   glBegin(GL_TRIANGLES);           // Begin drawing the pyramid with 4 triangles
-      // Front
-      glColor3f(1.0f, 0.0f, 0.0f);     // Red
-      glVertex3f( 0.0f, 1.0f, 0.0f);
-      glColor3f(0.0f, 1.0f, 0.0f);     // Green
-      glVertex3f(-1.0f, -1.0f, 1.0f);
-      glColor3f(0.0f, 0.0f, 1.0f);     // Blue
-      glVertex3f(1.0f, -1.0f, 1.0f);
- 
-      // Right
-      glColor3f(1.0f, 0.0f, 0.0f);     // Red
-      glVertex3f(0.0f, 1.0f, 0.0f);
-      glColor3f(0.0f, 0.0f, 1.0f);     // Blue
-      glVertex3f(1.0f, -1.0f, 1.0f);
-      glColor3f(0.0f, 1.0f, 0.0f);     // Green
-      glVertex3f(1.0f, -1.0f, -1.0f);
- 
-      // Back
-      glColor3f(1.0f, 0.0f, 0.0f);     // Red
-      glVertex3f(0.0f, 1.0f, 0.0f);
-      glColor3f(0.0f, 1.0f, 0.0f);     // Green
-      glVertex3f(1.0f, -1.0f, -1.0f);
-      glColor3f(0.0f, 0.0f, 1.0f);     // Blue
-      glVertex3f(-1.0f, -1.0f, -1.0f);
- 
-      // Left
-      glColor3f(1.0f,0.0f,0.0f);       // Red
-      glVertex3f( 0.0f, 1.0f, 0.0f);
-      glColor3f(0.0f,0.0f,1.0f);       // Blue
-      glVertex3f(-1.0f,-1.0f,-1.0f);
-      glColor3f(0.0f,1.0f,0.0f);       // Green
-      glVertex3f(-1.0f,-1.0f, 1.0f);
-  glEnd();   // Done drawing the pyramid
+  for (int i = 5; i < 10; i++)
+  {
+    glLoadIdentity();
+    glTranslatef(randomPositions[i].x, 1.0f, randomPositions[i].z);
+    drawPyramid();
+  }
  
   glFlush();
-  glutSwapBuffers();  // Swap the front and back frame buffers (double buffering)
+  glutSwapBuffers();
 
   setProjection();
 }
@@ -150,15 +187,35 @@ void init(void)
   glDepthFunc(GL_LESS);    // Set the type of depth-test
   glShadeModel(GL_SMOOTH);   // Enable smooth shading
   glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST);  // Nice perspective corrections
+
+  /* Generate some random coordinates */
+  for (int i = 0; i < NUMBER_OF_OBJECTS; i++)
+  {
+    float randomX = rand() % (GroundSize * 2) - GroundSize + 1;
+    float randomZ = rand() % (GroundSize * 2) - GroundSize + 1;
+    randomPositions[i] = {randomX, randomZ};
+  }
 }
 
 void mouseControl(int button, int state, int x, int y)
 {
   switch (button)
   {
-  default:
-    printf("Mouse clicked %d\n", button);
-    break;
+    case 3:
+      if (state == GLUT_DOWN)
+      {
+        aspect += 1.0f;
+      }
+      break;
+    case 4:
+      if (state == GLUT_DOWN)
+      {
+        aspect -= 1.0f;
+      }
+      break;
+    default:
+      printf("Mouse clicked %d %d\n", button, state);
+      break;
   }
 }
 
@@ -172,29 +229,45 @@ void specialKeyControl(int key, int x, int y)
   float movement = 2.0f;
   switch (key)
   {
-    case 101:
-      printf("Move forward\n");
+    case GLUT_KEY_UP:
       eye[2] -= movement;
       lookat[2] -= movement;
-      showEye();
       break;
-    case 103:
-      printf("Move backward\n");
+    case GLUT_KEY_DOWN:
       eye[2] += movement;
       lookat[2] += movement;
-      showEye();
       break;
-    case 100:
-      printf("Move left\n");
+    case GLUT_KEY_LEFT:
       eye[0] -= movement;
       lookat[0] -= movement;
-      showEye();
       break;
-    case 102:
-      printf("Move right\n");
+    case GLUT_KEY_RIGHT:
       eye[0] += movement;
       lookat[0] += movement;
-      showEye();
+      break;
+    case GLUT_KEY_F1:
+      break;
+    case GLUT_KEY_F2:
+      break;
+    case GLUT_KEY_F3:
+      break;
+    case GLUT_KEY_F4:
+      break;
+    case GLUT_KEY_F5:
+      break;
+    case GLUT_KEY_F6:
+      break;
+    case GLUT_KEY_F7:
+      break;
+    case GLUT_KEY_F8:
+      break;
+    case GLUT_KEY_F9:
+      break;
+    case GLUT_KEY_F10:
+      break;
+    case GLUT_KEY_F11:
+      break;
+    case GLUT_KEY_F12:
       break;
     default:
       printf("Special key pressed: %d\n", key);
@@ -233,8 +306,8 @@ int main(int argc, char **argv)
 {
 
   glutInit(&argc, argv);
-  int initial_width = glutGet(GLUT_WINDOW_WIDTH) | 500;
-  int initial_height = glutGet(GLUT_WINDOW_HEIGHT) | 500;
+  int initial_width = glutGet(GLUT_WINDOW_WIDTH) | WindowWidth;
+  int initial_height = glutGet(GLUT_WINDOW_HEIGHT) | WindowHeight;
 
   glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB | GLUT_DEPTH);
   glutInitWindowSize(initial_width, initial_height);
