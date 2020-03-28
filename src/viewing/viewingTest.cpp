@@ -6,53 +6,37 @@
 
 #define PROGRAM_TITLE "Viewing Test"
 #define NUMBER_OF_OBJECTS 10
+#define PI 3.1415926535897932384626433832795
 
 #include <iostream>
 #include <stdlib.h>
 #include <stdio.h>
 #include <cstdlib>
+#include <cmath>
 #include <time.h>
 #include <GL/gl.h>
 #include <GL/glut.h>
 #include <GL/glu.h>
 
-#include "Coordinate.h"
+#include "Vector.h"
+#include "Truck.h"
 
 using namespace std;
 
-static Coordinate randomPositions[NUMBER_OF_OBJECTS];
-
-Coordinate truckPosition = Coordinate(0.0, 0.0);
+static Vector randomPositions[NUMBER_OF_OBJECTS];
 
 int GroundSize = 20;
 
 int WindowWidth = 500;
 int WindowHeight = 500;
 
-static float fieldOfView = 45.0f;
-Coordinate eyePosition = Coordinate(0.0, 10.0f, 20.0f);
-
-void setProjection(void)
+void drawCube(float scaleX = 1.0, float scaleY = 1.0, float scaleZ = 1.0)
 {
-  glMatrixMode(GL_PROJECTION);
-  glLoadIdentity();
-  gluPerspective(fieldOfView, (GLfloat) WindowWidth / (GLfloat) WindowWidth, 0.1f, 100.0f);
-  gluLookAt(eyePosition.x, eyePosition.y, eyePosition.z,
-            truckPosition.x, truckPosition.y, truckPosition.z,
-            0.0, 1.0, 0.0);
-}
-
-void drawTruck(void)
-{
-  glutSolidCube(1.0f);
-}
-
-void drawCube(void)
-{
+  glScalef(scaleX, scaleY, scaleZ);
   glBegin(GL_QUADS);                // Begin drawing the color cube with 6 quads
     // Top face (y = 1.0f)
     // Define vertices in counter-clockwise (CCW) order with normal pointing out
-    glColor3f(0.0f, 1.0f, 0.0f);     // Green
+    glColor3f(0.5f, 0.5f, 0.5f);     // Grey
     glVertex3f( 1.0f, 1.0f, -1.0f);
     glVertex3f(-1.0f, 1.0f, -1.0f);
     glVertex3f(-1.0f, 1.0f,  1.0f);
@@ -132,11 +116,35 @@ void drawPyramid(void)
   glEnd();   // Done drawing the pyramid
 }
 
+void Truck::draw()
+{
+  drawCube(0.5, 0.5, 1.0);
+}
+
+Truck truck = Truck();
+
+static float fieldOfView = 45.0f;
+static Vector eyePosition = Vector(0.0, 2.0f, 0.0f);
+static Vector lookatPosition = Vector(0.0, 0.0, 100.0);
+
+void setProjection(void)
+{
+  glMatrixMode(GL_PROJECTION);
+  glLoadIdentity();
+  gluPerspective(fieldOfView, (GLfloat) WindowWidth / (GLfloat) WindowWidth, 0.1f, 100.0f);
+  lookatPosition = Vector(truck.angle) * 100;
+  eyePosition = truck.position;
+  eyePosition.y = 2.0;
+
+  gluLookAt(eyePosition.x, eyePosition.y, eyePosition.z,
+            lookatPosition.x, lookatPosition.y, lookatPosition.z,
+            0.0, 1.0, 0.0);
+}
+
 void display(void)
 {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
   glMatrixMode(GL_MODELVIEW);
-
   glLoadIdentity();
 
   glColor4f((99.0/255.0), (247.0/255.0), (99.0/255.0), 0.01f);
@@ -148,10 +156,10 @@ void display(void)
     glVertex3i(-GroundSize, 0, GroundSize);
   glEnd();
 
-  glColor3f(0.5, 0.5, 0.5);
   glLoadIdentity();
-  glTranslatef(truckPosition.x, 1.0, truckPosition.z);
-  drawTruck();
+  glTranslatef(truck.position.x, 1.0, truck.position.z);
+  glRotatef(truck.angle, 0, 1, 0);
+  truck.draw();
 
   for (int i = 0; i < 5; i++)
   {
@@ -171,6 +179,7 @@ void display(void)
   glutSwapBuffers();
 
   setProjection();
+  truck.update();
 }
 
 void init(void)
@@ -215,28 +224,31 @@ void mouseControl(int button, int state, int x, int y)
 
 void specialKeyControl(int key, int x, int y)
 {
-  float movement = 2.0f;
   switch (key)
   {
     case GLUT_KEY_UP:
-      eyePosition.z -= movement;
-      truckPosition.z -= movement;
+      truck.move(1);
       break;
     case GLUT_KEY_DOWN:
-      eyePosition.z += movement;
-      truckPosition.z += movement;
+      truck.move(-1);
       break;
     case GLUT_KEY_LEFT:
-      eyePosition.x -= movement;
-      truckPosition.x -= movement;
+      truck.angle -= 90;
       break;
     case GLUT_KEY_RIGHT:
-      eyePosition.x += movement;
-      truckPosition.x += movement;
+      truck.angle += 90;
       break;
     case GLUT_KEY_F1:
+      // if (eyePosition.z < 0)
+      // {
+      //   eyePosition.z = -eyePosition.z;
+      // }
       break;
     case GLUT_KEY_F2:
+      // if (eyePosition.z > 0)
+      // {
+      //   eyePosition.z = -eyePosition.z;
+      // }
       break;
     case GLUT_KEY_F3:
       break;
