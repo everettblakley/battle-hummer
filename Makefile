@@ -11,9 +11,17 @@ INCLUDE  := -Iinclude/ -I/usr/include/
 SRC      :=                      \
    $(wildcard src/*.cpp)         \
 	 $(wildcard src/streets/*.cpp) \
+	 $(wildcard src/hummer/*.cpp)  \
+	 $(wildcard src/viewing/*.cpp) \
 
 # Files to exclude from SRC to compile all
 SRC := $(filter-out src/streets/streetsTest.cpp, $(SRC))
+SRC := $(filter-out src/hummer/hummerTest.cpp, $(SRC))
+SRC := $(filter-out src/viewing/viewingTest.cpp, $(SRC))
+
+# Classes? This seems weird to do but it works
+UTILS  := src/Utils.cpp
+HUMMER := src/hummer/Hummer.cpp
 
 OBJECTS  := $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 
@@ -43,7 +51,10 @@ streets: build $(APP_DIR)/$(STREETS_TARGET)
 # Target to build the viewing test program
 VIEWING_DIR 		:= src/viewing
 VIEWING_TARGET 	:= viewing
-VIEWING_SRC 		:= $(wildcard $(VIEWING_DIR)/*.cpp)
+VIEWING_SRC 		:= \
+	$(wildcard $(VIEWING_DIR)/*.cpp) \
+	$(UTILS) \
+	$(HUMMER)
 VIEWING_OBJS 		:= $(VIEWING_SRC:%.cpp=$(OBJ_DIR)/%.o)
 $(APP_DIR)/$(VIEWING_TARGET): $(VIEWING_OBJS)
 	@mkdir -p $(@D)
@@ -54,9 +65,12 @@ viewing: build $(APP_DIR)/$(VIEWING_TARGET)
 
 # Target to build the hummer test program
 HUMMER_DIR 		:= src/hummer
-HUMMER_TARGET 	:= hummer
-HUMMER_SRC 		:= $(wildcard $(HUMMER_DIR)/*.cpp)
-HUMMER_OBJS 		:= $(HUMMER_SRC:%.cpp=$(OBJ_DIR)/%.o)
+HUMMER_TARGET := hummer
+HUMMER_SRC 		:= \
+	$(wildcard $(HUMMER_DIR)/*.cpp) \
+	$(UTILS) 
+	
+HUMMER_OBJS 	:= $(HUMMER_SRC:%.cpp=$(OBJ_DIR)/%.o)
 $(APP_DIR)/$(HUMMER_TARGET): $(HUMMER_OBJS)
 	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(HUMMER_TARGET) $^ $(LDFLAGS)

@@ -1,0 +1,68 @@
+/*
+* CPSC 3710 Spring 2020
+* Copyright 2019 Everett Blakley
+* Everett Blakley <everett.blakley@uleth.ca>
+*/
+
+#ifndef HUMMER_H
+#define HUMMER_H
+
+#include "Vector.h"
+#include <GL/glut.h>
+
+class Hummer
+{
+public:
+  Vector position;
+  Vector velocity;
+  float angle;
+  float movement = 0.2f;
+  float rotation = 0.0f;
+  float angleDelta = 1.0f;
+
+  Hummer() : position(), velocity(), angle(0) {}
+  Hummer(Vector pos) : position(pos), velocity(), angle(0) {}
+
+  void move(int direction)
+  {
+    if (direction == 1 || direction == -1)
+    {
+      Vector acceleration = Vector(angle) * ((float)direction * movement);
+      velocity += acceleration;
+
+      tireAngle += 5 * direction;
+    }
+  }
+
+  void update()
+  {
+    if (rotation != 0)
+    {
+      angle += rotation;
+      rotation = 0;
+      velocity *= 0.0f;
+    }
+    position += velocity;
+    velocity *= 0.95;
+
+    outerAntennaRotate += outerAntennaSpeed;
+    midAntennaRotate += midAntennaSpeed;
+    innerAntennaRotate += innerAntennaSpeed;
+    antennaRotate += antennaSpeed;
+  }
+
+  void draw();
+
+private:
+  float antennaRotate = 0.0;
+  float antennaSpeed = 0.50;
+  float outerAntennaRotate = 30.0;
+  float outerAntennaSpeed = 0.85;
+  float midAntennaRotate = 0.0;
+  float midAntennaSpeed = 1.15;
+  float innerAntennaRotate = 0.0;
+  float innerAntennaSpeed = 1.45;
+  float tireAngle = 0.0;
+};
+
+#endif

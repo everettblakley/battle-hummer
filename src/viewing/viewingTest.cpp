@@ -19,7 +19,7 @@
 
 #include "Utils.h"
 #include "Vector.h"
-#include "Truck.h"
+#include "Hummer.h"
 
 using namespace std;
 
@@ -30,12 +30,7 @@ int GroundSize = 20;
 int WindowWidth = 500;
 int WindowHeight = 500;
 
-void Truck::draw()
-{
-  drawCube(0.5, 0.5, 1.0);
-}
-
-Truck truck = Truck();
+Hummer hummer = Hummer();
 
 static float fieldOfView = 45.0f;
 static Vector eyePosition;
@@ -52,25 +47,25 @@ void getViewState(void)
   {
   /* Look Forward (default) */
   case GLUT_KEY_F1 || GLUT_KEY_F4:
-    eyePosition = Vector(truck.position.x, 2.0f, truck.position.z);
-    lookatPosition = (Vector(truck.angle) * 100) + eyePosition;
+    eyePosition = Vector(hummer.position.x, 2.0f, hummer.position.z);
+    lookatPosition = (Vector(hummer.angle) * 100) + eyePosition;
     break;
   /* Look right*/
   case GLUT_KEY_F2:
-    eyePosition = Vector(truck.position.x, 2.0f, truck.position.z);
-    lookatPosition = (Vector(truck.angle + 90) * 100) + eyePosition;
+    eyePosition = Vector(hummer.position.x, 2.0f, hummer.position.z);
+    lookatPosition = (Vector(hummer.angle + 90) * 100) + eyePosition;
     break;
   /* Look left */
   case GLUT_KEY_F3:
-    eyePosition = Vector(truck.position.x, 2.0f, truck.position.z);
-    lookatPosition = (Vector(truck.angle - 90) * 100) + eyePosition;
+    eyePosition = Vector(hummer.position.x, 2.0f, hummer.position.z);
+    lookatPosition = (Vector(hummer.angle - 90) * 100) + eyePosition;
     break;
   /* Look at truck from back right (near) */
   case GLUT_KEY_F5:
   {
-    lookatPosition = truck.position;
-    Vector angle = Vector(truck.angle);
-    eyePosition = Vector(truck.position.x * angle.x - 20.0f, 20.0f, truck.position.z * angle.z - 20.0f);
+    lookatPosition = hummer.position;
+    Vector angle = Vector(hummer.angle);
+    eyePosition = Vector(hummer.position.x * angle.x - 20.0f, 20.0f, hummer.position.z * angle.z - 20.0f);
     break;
   }
   /* Look at truck from front right (near) */
@@ -146,12 +141,12 @@ void drawDebugInformation(void)
   PrintString(GLUT_BITMAP_HELVETICA_12, viewStateString);
 
   char truckPositionString[50];
-  sprintf(truckPositionString, "Truck Position: {%.2f, %.2f, %.2f}", truck.position.x, truck.position.y, truck.position.z);
+  sprintf(truckPositionString, "Truck Position: {%.2f, %.2f, %.2f}", hummer.position.x, hummer.position.y, hummer.position.z);
   glRasterPos2i(10, WindowHeight - 84);
   PrintString(GLUT_BITMAP_HELVETICA_12, truckPositionString);
 
   char truckAngleString[50];
-  sprintf(truckAngleString, "Truck Angle: %.2f degrees", truck.angle);
+  sprintf(truckAngleString, "Truck Angle: %.2f degrees", hummer.angle);
   glRasterPos2i(10, WindowHeight - 100);
   PrintString(GLUT_BITMAP_HELVETICA_12, truckAngleString);
 
@@ -182,9 +177,9 @@ void display(void)
   glEnd();
 
   glLoadIdentity();
-  glTranslatef(truck.position.x, 1.0, truck.position.z);
-  glRotatef(-truck.angle, 0, 1, 0);
-  truck.draw();
+  glTranslatef(hummer.position.x, 1.0, hummer.position.z);
+  glRotatef(-hummer.angle, 0, 1, 0);
+  hummer.draw();
 
   for (int i = 0; i < 5; i++)
   {
@@ -206,7 +201,7 @@ void display(void)
   glutSwapBuffers();
 
   setProjection();
-  truck.update();
+  hummer.update();
 }
 
 void init(void)
@@ -256,16 +251,16 @@ void specialKeyControl(int key, int x, int y)
   switch (key)
   {
   case GLUT_KEY_UP:
-    truck.move(-1);
+    hummer.move(-1);
     break;
   case GLUT_KEY_DOWN:
-    truck.move(1);
+    hummer.move(1);
     break;
   case GLUT_KEY_LEFT:
-    truck.rotation = -90;
+    hummer.rotation = -90;
     break;
   case GLUT_KEY_RIGHT:
-    truck.rotation = 90;
+    hummer.rotation = 90;
     break;
   default:
     // printf("Special key pressed: %d\n", key);

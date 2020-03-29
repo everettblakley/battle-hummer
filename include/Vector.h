@@ -1,3 +1,10 @@
+/*
+* CPSC 3710 Spring 2020
+* Copyright 2019 Everett Blakley
+* Everett Blakley <everett.blakley@uleth.ca>
+* Credit to: https://gist.github.com/DXsmiley/febd0ebd5f96d70576a0
+*/
+
 #ifndef VECTOR_H
 #define VECTOR_H
 
@@ -5,9 +12,6 @@
 #include <stdio.h>
 #include "Utils.h"
 
-// 3D Vector Class
-// Can also be used for 2D vectors
-// by ignoring the z value
 class Vector
 {
 public:
