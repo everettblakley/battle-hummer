@@ -48,55 +48,55 @@ bool displayDebugInformation = false;
 
 void getViewState(void)
 {
-  switch(viewState)
+  switch (viewState)
   {
-    /* Look Forward (default) */
-    case GLUT_KEY_F1 || GLUT_KEY_F4:
-      eyePosition = Vector(truck.position.x, 2.0f, truck.position.z);
-      lookatPosition = (Vector(truck.angle) * 100) + eyePosition;
-      break;
-    /* Look right*/
-    case GLUT_KEY_F2:
-      eyePosition = Vector(truck.position.x, 2.0f, truck.position.z);
-      lookatPosition = (Vector(truck.angle + 90) *100) + eyePosition;
-      break;
-    /* Look left */
-    case GLUT_KEY_F3:
-      eyePosition = Vector(truck.position.x, 2.0f, truck.position.z);
-      lookatPosition = (Vector(truck.angle - 90) *100) + eyePosition;
-      break;
-    /* Look at truck from back right (near) */
-    case GLUT_KEY_F5:
-    {
-      lookatPosition = truck.position;
-      Vector angle = Vector(truck.angle);
-      eyePosition = Vector(truck.position.x * angle.x - 20.0f, 20.0f, truck.position.z * angle.z - 20.0f);
-      break;
-    }
-    /* Look at truck from front right (near) */
-    case GLUT_KEY_F6:
-      break;
-    /* Look at truck from front left (near) */
-    case GLUT_KEY_F7:
-      break;
-    /* Look at truck from back left (near) */
-    case GLUT_KEY_F8:
-      break;
-    /* Look at truck from back right (far) */
-    case GLUT_KEY_F9:
-      break;
-    /* Look at truck from front right (far) */
-    case GLUT_KEY_F10:
-      break;
-    /* Look at truck from front left (far) */
-    case GLUT_KEY_F11:
-      break;
-    /* Look at truck from back left (far) */
-    case GLUT_KEY_F12:
-      break;
-    default:
-      viewState = defaultViewState;
-      break;
+  /* Look Forward (default) */
+  case GLUT_KEY_F1 || GLUT_KEY_F4:
+    eyePosition = Vector(truck.position.x, 2.0f, truck.position.z);
+    lookatPosition = (Vector(truck.angle) * 100) + eyePosition;
+    break;
+  /* Look right*/
+  case GLUT_KEY_F2:
+    eyePosition = Vector(truck.position.x, 2.0f, truck.position.z);
+    lookatPosition = (Vector(truck.angle + 90) * 100) + eyePosition;
+    break;
+  /* Look left */
+  case GLUT_KEY_F3:
+    eyePosition = Vector(truck.position.x, 2.0f, truck.position.z);
+    lookatPosition = (Vector(truck.angle - 90) * 100) + eyePosition;
+    break;
+  /* Look at truck from back right (near) */
+  case GLUT_KEY_F5:
+  {
+    lookatPosition = truck.position;
+    Vector angle = Vector(truck.angle);
+    eyePosition = Vector(truck.position.x * angle.x - 20.0f, 20.0f, truck.position.z * angle.z - 20.0f);
+    break;
+  }
+  /* Look at truck from front right (near) */
+  case GLUT_KEY_F6:
+    break;
+  /* Look at truck from front left (near) */
+  case GLUT_KEY_F7:
+    break;
+  /* Look at truck from back left (near) */
+  case GLUT_KEY_F8:
+    break;
+  /* Look at truck from back right (far) */
+  case GLUT_KEY_F9:
+    break;
+  /* Look at truck from front right (far) */
+  case GLUT_KEY_F10:
+    break;
+  /* Look at truck from front left (far) */
+  case GLUT_KEY_F11:
+    break;
+  /* Look at truck from back left (far) */
+  case GLUT_KEY_F12:
+    break;
+  default:
+    viewState = defaultViewState;
+    break;
   }
 }
 
@@ -104,7 +104,7 @@ void setProjection(void)
 {
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity();
-  gluPerspective(fieldOfView, (GLfloat) WindowWidth / (GLfloat) WindowWidth, 0.1f, 100.0f);
+  gluPerspective(fieldOfView, (GLfloat)WindowWidth / (GLfloat)WindowWidth, 0.1f, 100.0f);
 
   getViewState();
 
@@ -159,10 +159,10 @@ void drawDebugInformation(void)
   glTranslatef(0.0f, WindowHeight, 0.0f);
   glRotatef(-90, 0, 0, 1);
   glBegin(GL_QUADS);
-    glVertex2i(0, 0);
-    glVertex2i(0, 250);
-    glVertex2i(110, 250);
-    glVertex2i(110, 0);
+  glVertex2i(0, 0);
+  glVertex2i(0, 250);
+  glVertex2i(110, 250);
+  glVertex2i(110, 0);
   glEnd();
 }
 
@@ -172,13 +172,13 @@ void display(void)
   glMatrixMode(GL_MODELVIEW);
   glLoadIdentity();
 
-  glColor4f((99.0/255.0), (247.0/255.0), (99.0/255.0), 0.9f);
+  glColor4f((99.0 / 255.0), (247.0 / 255.0), (99.0 / 255.0), 0.9f);
 
   glBegin(GL_QUADS);
-    glVertex3i(-GroundSize, 0, -GroundSize);
-    glVertex3i(GroundSize, 0, -GroundSize);
-    glVertex3i(GroundSize, 0, GroundSize);
-    glVertex3i(-GroundSize, 0, GroundSize);
+  glVertex3i(-GroundSize, 0, -GroundSize);
+  glVertex3i(GroundSize, 0, -GroundSize);
+  glVertex3i(GroundSize, 0, GroundSize);
+  glVertex3i(-GroundSize, 0, GroundSize);
   glEnd();
 
   glLoadIdentity();
@@ -201,7 +201,7 @@ void display(void)
   }
 
   drawDebugInformation();
- 
+
   glFlush();
   glutSwapBuffers();
 
@@ -211,14 +211,14 @@ void display(void)
 
 void init(void)
 {
-  glClearColor(0.0f, 0.0f, 0.0f, 1.0f); // Set background color to black and opaque
-  glClearDepth(1.0f);                   // Set background depth to farthest
-  glEnable(GL_DEPTH_TEST);   // Enable depth testing for z-culling
-  glDepthFunc(GL_LESS);    // Set the type of depth-test
-  glShadeModel(GL_SMOOTH);   // Enable smooth shading
-  glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST);  // Nice perspective corrections
+  glClearColor(0.0f, 0.0f, 0.0f, 1.0f);              // Set background color to black and opaque
+  glClearDepth(1.0f);                                // Set background depth to farthest
+  glEnable(GL_DEPTH_TEST);                           // Enable depth testing for z-culling
+  glDepthFunc(GL_LESS);                              // Set the type of depth-test
+  glShadeModel(GL_SMOOTH);                           // Enable smooth shading
+  glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST); // Nice perspective corrections
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-  glEnable( GL_BLEND );
+  glEnable(GL_BLEND);
 
   /* Generate some random coordinates */
   for (int i = 0; i < NUMBER_OF_OBJECTS; i++)
@@ -233,21 +233,21 @@ void mouseControl(int button, int state, int x, int y)
 {
   switch (button)
   {
-    case 3:
-      if (state == GLUT_DOWN)
-      {
-        fieldOfView += 1.0f;
-      }
-      break;
-    case 4:
-      if (state == GLUT_DOWN)
-      {
-        fieldOfView -= 1.0f;
-      }
-      break;
-    default:
-      printf("Mouse clicked %d %d\n", button, state);
-      break;
+  case 3:
+    if (state == GLUT_DOWN)
+    {
+      fieldOfView += 1.0f;
+    }
+    break;
+  case 4:
+    if (state == GLUT_DOWN)
+    {
+      fieldOfView -= 1.0f;
+    }
+    break;
+  default:
+    printf("Mouse clicked %d %d\n", button, state);
+    break;
   }
 }
 
@@ -255,22 +255,22 @@ void specialKeyControl(int key, int x, int y)
 {
   switch (key)
   {
-    case GLUT_KEY_UP:
-      truck.move(-1);
-      break;
-    case GLUT_KEY_DOWN:
-      truck.move(1);
-      break;
-    case GLUT_KEY_LEFT:
-      truck.rotation = -90;
-      break;
-    case GLUT_KEY_RIGHT:
-      truck.rotation = 90;
-      break;
-    default:
-      // printf("Special key pressed: %d\n", key);
-      viewState = key;
-      break;
+  case GLUT_KEY_UP:
+    truck.move(-1);
+    break;
+  case GLUT_KEY_DOWN:
+    truck.move(1);
+    break;
+  case GLUT_KEY_LEFT:
+    truck.rotation = -90;
+    break;
+  case GLUT_KEY_RIGHT:
+    truck.rotation = 90;
+    break;
+  default:
+    // printf("Special key pressed: %d\n", key);
+    viewState = key;
+    break;
   }
 }
 
@@ -278,13 +278,13 @@ void keyboardControl(unsigned char key, int x, int y)
 {
   switch (key)
   {
-    /* D Key: Display Debug information */
-    case 100:
-      displayDebugInformation = !displayDebugInformation;
-      break;
-    default:
-      printf("Key pressed: %d\n", key);
-      break;
+  /* D Key: Display Debug information */
+  case 100:
+    displayDebugInformation = !displayDebugInformation;
+    break;
+  default:
+    printf("Key pressed: %d\n", key);
+    break;
   }
 }
 
