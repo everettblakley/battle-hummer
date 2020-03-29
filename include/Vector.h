@@ -1,10 +1,9 @@
 #ifndef VECTOR_H
 #define VECTOR_H
 
-#define PI 3.1415926535897932384626433832795
-
 #include<math.h>
 #include <stdio.h>
+#include "Utils.h"
 
 // 3D Vector Class
 // Can also be used for 2D vectors
@@ -45,6 +44,13 @@ class Vector {
 
         // Construct a vector in 2D from angle
         Vector(float angle)
+        {
+          x = sin(angle * PI/180);
+          z = -cos(angle * PI/180);
+          y = 0.0;
+        }
+
+        Vector(int angle)
         {
           x = sin(angle * PI/180);
           z = -cos(angle * PI/180);

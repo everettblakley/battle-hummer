@@ -8,7 +8,9 @@ struct Truck
   Vector position;
   Vector velocity;
   float angle;
-  float movement = 0.1f;
+  float movement = 0.2f;
+  float rotation = 0.0f;
+  float angleDelta = 1.0f;
   
   Truck() : position(), velocity(), angle(0) {}
   Truck(Vector pos) : position(pos), velocity(),  angle(0) {}
@@ -24,6 +26,12 @@ struct Truck
 
   void update()
   {
+    if (rotation != 0) 
+    {
+      angle += rotation;
+      rotation = 0;
+      velocity *= 0.0f;
+    }
     position += velocity;
     velocity *= 0.95;
   }
