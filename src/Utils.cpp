@@ -99,3 +99,8 @@ void drawPyramid(void)
   glVertex3f(-1.0f, -1.0f, 1.0f);
   glEnd(); // Done drawing the pyramid
 }
+
+bool compare(float A, float B, float epsilon)
+{
+  return (fabs(A-B) < epsilon);
+}

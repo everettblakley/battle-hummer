@@ -9,6 +9,7 @@
 
 #include <string.h>
 #include <GL/glut.h>
+#include <math.h>
 
 #define PI 3.1415926535897932384626433832795
 
@@ -17,5 +18,7 @@ void PrintString(void *font, char *str);
 void drawCube(float scaleX = 1.0, float scaleY = 1.0, float scaleZ = 1.0);
 
 void drawPyramid(void);
+
+bool compare(float A, float B, float epsilon = 0.005f);
 
 #endif

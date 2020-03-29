@@ -1,3 +1,9 @@
+/*
+* CPSC 3710 Spring 2020
+* Copyright 2019 Everett Blakley
+* Everett Blakley <everett.blakley@uleth.ca>
+*/
+
 #define PROGRAM_TITLE "Team Gandolf - Battle Hummer"
 
 #include <stdio.h>

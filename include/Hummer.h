@@ -29,8 +29,6 @@ public:
     {
       Vector acceleration = Vector(angle) * ((float)direction * movement);
       velocity += acceleration;
-
-      tireAngle += 5 * direction;
     }
   }
 
@@ -44,6 +42,10 @@ public:
     }
     position += velocity;
     velocity *= 0.95;
+
+    if (!compare(velocity.x, 0.0f) || !compare(velocity.z, 0.0f)) {
+      tireAngle += 5;
+    }
 
     outerAntennaRotate += outerAntennaSpeed;
     midAntennaRotate += midAntennaSpeed;

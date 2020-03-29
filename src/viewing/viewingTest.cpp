@@ -27,8 +27,8 @@ static Vector randomPositions[NUMBER_OF_OBJECTS];
 
 int GroundSize = 20;
 
-int WindowWidth = 500;
-int WindowHeight = 500;
+int WindowWidth = 1000;
+int WindowHeight = 1000;
 
 Hummer hummer = Hummer();
 
@@ -47,8 +47,8 @@ void getViewState(void)
   {
   /* Look Forward (default) */
   case GLUT_KEY_F1 || GLUT_KEY_F4:
-    eyePosition = Vector(hummer.position.x, 2.0f, hummer.position.z);
-    lookatPosition = (Vector(hummer.angle) * 100) + eyePosition;
+    eyePosition = Vector(hummer.position.x, 3.0f, hummer.position.z);
+    lookatPosition = (Vector(hummer.angle) * -100) + eyePosition;
     break;
   /* Look right*/
   case GLUT_KEY_F2:
@@ -150,14 +150,19 @@ void drawDebugInformation(void)
   glRasterPos2i(10, WindowHeight - 100);
   PrintString(GLUT_BITMAP_HELVETICA_12, truckAngleString);
 
+  char truckVelocityString[50];
+  sprintf(truckVelocityString, "Truck Velocity: {%.2f, %.2f, %.2f}", hummer.velocity.x, hummer.velocity.y, hummer.velocity.z);
+  glRasterPos2i(10, WindowHeight - 116);
+  PrintString(GLUT_BITMAP_HELVETICA_12, truckVelocityString);
+
   glColor4f(1.0f, 1.0f, 1.0f, 0.2f);
   glTranslatef(0.0f, WindowHeight, 0.0f);
   glRotatef(-90, 0, 0, 1);
   glBegin(GL_QUADS);
   glVertex2i(0, 0);
   glVertex2i(0, 250);
-  glVertex2i(110, 250);
-  glVertex2i(110, 0);
+  glVertex2i(120, 250);
+  glVertex2i(120, 0);
   glEnd();
 }
 
@@ -167,13 +172,13 @@ void display(void)
   glMatrixMode(GL_MODELVIEW);
   glLoadIdentity();
 
-  glColor4f((99.0 / 255.0), (247.0 / 255.0), (99.0 / 255.0), 0.9f);
+  glColor3f(0.1, 0.6, 0.2);
 
   glBegin(GL_QUADS);
-  glVertex3i(-GroundSize, 0, -GroundSize);
-  glVertex3i(GroundSize, 0, -GroundSize);
-  glVertex3i(GroundSize, 0, GroundSize);
   glVertex3i(-GroundSize, 0, GroundSize);
+  glVertex3i(GroundSize, 0, GroundSize);
+  glVertex3i(GroundSize, 0, -GroundSize);
+  glVertex3i(-GroundSize, 0, -GroundSize);
   glEnd();
 
   glLoadIdentity();
@@ -214,6 +219,8 @@ void init(void)
   glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST); // Nice perspective corrections
   glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
   glEnable(GL_BLEND);
+  glEnable(GL_CULL_FACE);
+  glCullFace(GL_BACK);
 
   /* Generate some random coordinates */
   for (int i = 0; i < NUMBER_OF_OBJECTS; i++)
@@ -308,7 +315,6 @@ int main(int argc, char **argv)
 
   glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA | GLUT_DEPTH);
   glutInitWindowSize(initial_width, initial_height);
-  glutInitWindowPosition(200, 200);
   glutCreateWindow(PROGRAM_TITLE);
 
   init();
