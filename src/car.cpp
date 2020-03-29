@@ -477,7 +477,7 @@ static void SpecialKeyFunc( int Key, int x, int y )
             glutPostRedisplay();
             break;
         case GLUT_KEY_LEFT:
-            angle+=5;
+            angle-=5;
             xw-=0.2;
             glutPostRedisplay();
             break;

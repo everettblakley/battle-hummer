@@ -52,6 +52,18 @@ $(APP_DIR)/$(VIEWING_TARGET): $(VIEWING_OBJS)
 viewing: build $(APP_DIR)/$(VIEWING_TARGET)
 	$(APP_DIR)/$(VIEWING_TARGET)
 
+# Target to build the hummer test program
+HUMMER_DIR 		:= src/hummer
+HUMMER_TARGET 	:= hummer
+HUMMER_SRC 		:= $(wildcard $(HUMMER_DIR)/*.cpp)
+HUMMER_OBJS 		:= $(HUMMER_SRC:%.cpp=$(OBJ_DIR)/%.o)
+$(APP_DIR)/$(HUMMER_TARGET): $(HUMMER_OBJS)
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(HUMMER_TARGET) $^ $(LDFLAGS)
+
+hummer: build $(APP_DIR)/$(HUMMER_TARGET)
+	$(APP_DIR)/$(HUMMER_TARGET)
+
 .PHONY: all build clean debug release
 
 build:
