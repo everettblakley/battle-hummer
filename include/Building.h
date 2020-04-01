@@ -11,25 +11,6 @@
 #include <GL/glu.h>
 #include <GL/glut.h>
 
-enum BuildingType
-{
-  SQUARE = 1,
-  CYLINDER = 2,
-  SPHERE = 3
-};
-
-// TODO: figure this shit out
-void drawRandomBuilding()
-{
-
-}
-
-// Maybe?
-void drawBuilding(BuildingType type)
-{
-
-}
-
 void drawSquareBuilding() {
    // Base **********************************************
    glColor3f(0.1, 0.1, 0.1);

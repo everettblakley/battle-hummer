@@ -17,9 +17,27 @@
 #include "Utils.h"
 #include "Building.h"
 
-// Draws a square block using the top left and bottom right (x, z) coordinate
-void drawBlock(Vector topLeft, Vector bottomRight, float elevation = 1.0f)
+float AntennaRotation = 0.0;
+
+enum BuildingType
 {
+  SQUARE = 1,
+  CYLINDER = 2,
+  SPHERE = 3
+};
+
+void drawBuilding(BuildingType type)
+{
+   if (type == SQUARE)
+      drawSquareBuilding();
+   else if (type == CYLINDER)
+      drawCylinderBuilding(AntennaRotation);
+   else
+      drawSphereBuilding(AntennaRotation);
+}
+
+    // Draws a square block using the top left and bottom right (x, z) coordinate
+void drawBlock(Vector topLeft, Vector bottomRight, float elevation = 1.0) {
   glTranslatef(0.0f, elevation, 0.0f);
 
   // Top surface
@@ -66,18 +84,13 @@ void drawBlock(Vector topLeft, Vector bottomRight, float elevation = 1.0f)
   glVertex3f(bottomRight.x, elevation, topLeft.z);
   glEnd();
 
-  int buildings = rand() % 4 + 1;
-  for (int i = 0; i < buildings; i++)
-  {
-    float x_diff = topLeft.x - bottomRight.x;
-    float z_diff = topLeft.z - bottomRight.z;
-    // float x = rand() % (int)x_diff + topLeft.x;
-    // float z = rand() % (int)z_diff + topLeft.z;
-    glLoadIdentity();
-    glRotatef(180, 0.0, 0.0, 1.0);
-    glTranslatef(topLeft.x - x_diff/2.0f, 0.0,topLeft.x - z_diff/2.0f);
-    drawSquareBuilding();
-  }
-}
+  AntennaRotation = fmod(AntennaRotation + 0.025, 360.0);
 
+  // for (int i = 0; i < numBuildings; i++) {
+    float x_mid = (topLeft.x + bottomRight.x)/2.0f;
+    float z_mid = (topLeft.z + bottomRight.z)/2.0f;
+    glTranslatef(x_mid, 0.25, z_mid);
+    drawCylinderBuilding(AntennaRotation);
+  // }
+}
 #endif // BLOCK_H

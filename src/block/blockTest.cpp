@@ -31,8 +31,7 @@ int GroundSize = 20;
 vector<float> xCoords = {-20.0f, -10.0f, 0.0f, 10.0f, 20.0f};
 vector<float> zCoords = {-20.0f, -10.0f, 0.0f, 20.0f};
 
-void setProjection(void)
-{
+void setProjection(void) {
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity();
   gluPerspective(fieldOfView, (GLfloat)WindowWidth / (GLfloat)WindowWidth, 0.1f, 100.0f);
@@ -42,8 +41,7 @@ void setProjection(void)
             0.0, 1.0, 0.0);
 }
 
-void display(void)
-{
+void display(void) {
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
   glMatrixMode(GL_MODELVIEW);
   glLoadIdentity();
@@ -57,29 +55,25 @@ void display(void)
   glVertex3i(-GroundSize, 0, -GroundSize);
   glEnd();
 
-  glPushMatrix();
   drawBlock({5.0, 5.0}, {-5.0, -5.0}, 0.25);
-  glPopMatrix();
+  glLoadIdentity();
+
+  drawBlock({15.0, 15.0}, {5.0, 5.0}, 0.25);
+  glLoadIdentity();
+
+  drawBlock({5.0, -15.0}, {15.0, -5.0}, 0.25);
+  glLoadIdentity();
+
+  drawBlock({-15.0, 5.0}, {-5.0, 15.0}, 0.25);
+  glLoadIdentity();
+
+  drawBlock({-15.0, -15.0}, {-5.0, -5.0}, 0.25);
+  glLoadIdentity();
 
   glFlush();
   glutSwapBuffers();
 
   setProjection();
-}
-
-void init(void)
-{
-  srand(time(NULL));
-  glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-  glClearDepth(1.0f);
-  glEnable(GL_DEPTH_TEST);
-  glDepthFunc(GL_LESS);
-  glShadeModel(GL_SMOOTH);
-  glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST);
-  glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-  glEnable(GL_BLEND);
-  glEnable(GL_CULL_FACE);
-  glCullFace(GL_BACK);
 }
 
 void mouseControl(int button, int state, int x, int y)
@@ -156,14 +150,29 @@ void reshape(int w, int h)
   setProjection();
 }
 
+void init(void)
+{
+  srand(time(NULL));
+  glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+  glClearDepth(1.0f);
+  glEnable(GL_DEPTH_TEST);
+  glDepthFunc(GL_LESS);
+  glShadeModel(GL_SMOOTH);
+  glHint(GL_PERSPECTIVE_CORRECTION_HINT, GL_NICEST);
+  glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
+  glEnable(GL_BLEND);
+  glEnable(GL_CULL_FACE);
+  glCullFace(GL_BACK);
+}
+
+
 int main(int argc, char **argv)
 {
-
   glutInit(&argc, argv);
   int initial_width = glutGet(GLUT_WINDOW_WIDTH) | WindowWidth;
   int initial_height = glutGet(GLUT_WINDOW_HEIGHT) | WindowHeight;
 
-  glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA);
+  glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA | GLUT_DEPTH);
   glutInitWindowSize(initial_width, initial_height);
   glutCreateWindow(PROGRAM_TITLE);
 
