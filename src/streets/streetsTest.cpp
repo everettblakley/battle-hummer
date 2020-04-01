@@ -19,13 +19,16 @@
 using namespace std;
 
 static float fieldOfView = 45.0f;
-static Vector eye = Vector(40.0, 20.0, 40.0);
+static Vector eye = Vector(0.0, 5.0, 0.0);
 static Vector lookat = Vector();
 
 int WindowWidth = 1000;
 int WindowHeight = 1000;
 
 int GroundSize = 20;
+
+vector<float> xCoords = {-20.0f, -10.0f, 0.0f, 10.0f, 20.0f};
+vector<float> zCoords = {-20.0f, -10.0f, 0.0f, 20.0f};
 
 void setProjection(void)
 {
@@ -34,7 +37,7 @@ void setProjection(void)
   gluPerspective(fieldOfView, (GLfloat)WindowWidth / (GLfloat)WindowWidth, 0.1f, 100.0f);
 
   gluLookAt(eye.x, eye.y, eye.z,
-            lookat.x, lookat.y, lookat.z,
+            eye.x, -5.0f, eye.z-50,
             0.0, 1.0, 0.0);
 }
 
@@ -44,7 +47,7 @@ void display(void)
   glMatrixMode(GL_MODELVIEW);
   glLoadIdentity();
 
-  glColor3f(0.1, 0.6, 0.2);
+  glColor4f(0.1, 0.1, 0.1, 0.5);
 
   glBegin(GL_QUADS);
   glVertex3i(-GroundSize, 0, GroundSize);
@@ -53,9 +56,11 @@ void display(void)
   glVertex3i(-GroundSize, 0, -GroundSize);
   glEnd();
 
+  // glTranslatef(-15.0f, 0.0f, -15.0f);
+  // drawStreets(2 * 15, 2 * 15, 5, 8);
+
   glLoadIdentity();
-  glTranslatef(-15.0f, 0.0f, -15.0f);
-  drawStreets(2 * 15, 2 * 15, 5, 8);
+  drawStreets(xCoords, zCoords, 2);
 
   glFlush();
   glutSwapBuffers();
@@ -107,19 +112,19 @@ void specialKeyControl(int key, int x, int y)
   switch (key)
   {
   case GLUT_KEY_UP:
-    lookat.z += change;
+    eye.z += change;
     glutPostRedisplay();
     break;
   case GLUT_KEY_DOWN:
-    lookat.z -= change;
+    eye.z -= change;
     glutPostRedisplay();
     break;
   case GLUT_KEY_LEFT:
-    lookat.x -= change;
+    eye.x -= change;
     glutPostRedisplay();
     break;
   case GLUT_KEY_RIGHT:
-    lookat.x += change;
+    eye.x += change;
     glutPostRedisplay();
     break;
   default:
@@ -158,7 +163,7 @@ int main(int argc, char **argv)
   int initial_width = glutGet(GLUT_WINDOW_WIDTH) | WindowWidth;
   int initial_height = glutGet(GLUT_WINDOW_HEIGHT) | WindowHeight;
 
-  glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+  glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA);
   glutInitWindowSize(initial_width, initial_height);
   glutCreateWindow(PROGRAM_TITLE);
 
