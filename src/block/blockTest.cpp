@@ -20,7 +20,7 @@
 using namespace std;
 
 static float fieldOfView = 45.0f;
-static Vector eye = Vector(0.0, 20.0, 0.0);
+static Vector eye = Vector(-20.0, 20.0, -20.0);
 static Vector lookat = Vector();
 
 int WindowWidth = 1000;
@@ -39,7 +39,7 @@ void setProjection(void)
 
   gluLookAt(eye.x, eye.y, eye.z,
             lookat.x, lookat.y, lookat.z,
-            0.0, 0.0, -1.0);
+            0.0, 1.0, 0.0);
 }
 
 void display(void)
@@ -57,7 +57,9 @@ void display(void)
   glVertex3i(-GroundSize, 0, -GroundSize);
   glEnd();
 
+  glPushMatrix();
   drawBlock({5.0, 5.0}, {-5.0, -5.0}, 0.25);
+  glPopMatrix();
 
   glFlush();
   glutSwapBuffers();

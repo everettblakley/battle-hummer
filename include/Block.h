@@ -15,6 +15,7 @@
 
 #include "Vector.h"
 #include "Utils.h"
+#include "Building.h"
 
 // Draws a square block using the top left and bottom right (x, z) coordinate
 void drawBlock(Vector topLeft, Vector bottomRight, float elevation = 1.0f)
@@ -75,7 +76,7 @@ void drawBlock(Vector topLeft, Vector bottomRight, float elevation = 1.0f)
     glLoadIdentity();
     glRotatef(180, 0.0, 0.0, 1.0);
     glTranslatef(topLeft.x - x_diff/2.0f, 0.0,topLeft.x - z_diff/2.0f);
-    drawCube();
+    drawSquareBuilding();
   }
 }
 
