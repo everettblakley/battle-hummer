@@ -12,16 +12,19 @@ SRC      :=                      \
    $(wildcard src/*.cpp)         \
 	 $(wildcard src/streets/*.cpp) \
 	 $(wildcard src/hummer/*.cpp)  \
+	 $(wildcard src/block/*.cpp)  \
 
 # Files to exclude from SRC to compile all
 SRC := $(filter-out src/streets/streetsTest.cpp, $(SRC))
 SRC := $(filter-out src/hummer/hummerTest.cpp, $(SRC))
+SRC := $(filter-out src/block/blockTest.cpp, $(SRC))
 SRC := $(filter-out src/viewing/viewingTest.cpp, $(SRC))
 SRC := $(filter-out src/carTest.cpp, $(SRC))
 
 # Classes? This seems weird to do but it works
 UTILS  := src/Utils.cpp
 HUMMER := src/hummer/Hummer.cpp
+BLOCK  := src/block/Block.cpp
 
 OBJECTS  := $(SRC:%.cpp=$(OBJ_DIR)/%.o)
 
@@ -51,11 +54,11 @@ streets: build $(APP_DIR)/$(STREETS_TARGET)
 	$(APP_DIR)/$(STREETS_TARGET)
 
 # Target to build the blocks program
-BLOCKS_DIR     := src/blocks
+BLOCKS_DIR     := src/block
 BLOCKS_TARGET  := blocks
 BLOCKS_SRC     := \
 	$(wildcard $(BLOCKS_DIR)/*.cpp) \
-	$(UTILS)
+	$(UTILS) 
 
 BLOCKS_OBJS    := $(BLOCKS_SRC:%.cpp=$(OBJ_DIR)/%.o)
 $(APP_DIR)/$(BLOCKS_TARGET): $(BLOCKS_OBJS)
