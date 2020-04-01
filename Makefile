@@ -39,7 +39,9 @@ $(APP_DIR)/$(TARGET): $(OBJECTS)
 # Target to build the streets program
 STREETS_DIR     := src/streets
 STREETS_TARGET  := streets
-STREETS_SRC     := $(wildcard $(STREETS_DIR)/*.cpp)
+STREETS_SRC     := \
+$(wildcard $(STREETS_DIR)/*.cpp)
+
 STREETS_OBJS    := $(STREETS_SRC:%.cpp=$(OBJ_DIR)/%.o)
 $(APP_DIR)/$(STREETS_TARGET): $(STREETS_OBJS)
 	@mkdir -p $(@D)
