@@ -57,7 +57,7 @@ void display(void)
   glVertex3i(-GroundSize, 0, -GroundSize);
   glEnd();
 
-  drawBlock({5.0, 5.0}, {-5.0, -5.0});
+  drawBlock({5.0, 5.0}, {-5.0, -5.0}, 0.25);
 
   glFlush();
   glutSwapBuffers();
