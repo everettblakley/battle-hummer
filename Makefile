@@ -50,6 +50,21 @@ $(APP_DIR)/$(STREETS_TARGET): $(STREETS_OBJS)
 streets: build $(APP_DIR)/$(STREETS_TARGET)
 	$(APP_DIR)/$(STREETS_TARGET)
 
+# Target to build the blocks program
+BLOCKS_DIR     := src/blocks
+BLOCKS_TARGET  := blocks
+BLOCKS_SRC     := \
+	$(wildcard $(BLOCKS_DIR)/*.cpp) \
+	$(UTILS)
+
+BLOCKS_OBJS    := $(BLOCKS_SRC:%.cpp=$(OBJ_DIR)/%.o)
+$(APP_DIR)/$(BLOCKS_TARGET): $(BLOCKS_OBJS)
+	@mkdir -p $(@D)
+	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(BLOCKS_TARGET) $^ $(LDFLAGS)
+	
+blocks: build $(APP_DIR)/$(BLOCKS_TARGET)
+	$(APP_DIR)/$(BLOCKS_TARGET)
+
 # Target to build the viewing test program
 VIEWING_DIR 		:= src/viewing
 VIEWING_TARGET 	:= viewing
