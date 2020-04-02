@@ -26,7 +26,7 @@ static Vector lookat = Vector();
 int WindowWidth = 1000;
 int WindowHeight = 1000;
 
-int BlockSize = 10;
+int BlockSize = 5;
 
 int GroundSize = 20;
 
@@ -179,9 +179,13 @@ void init(void)
     {
       int bType = rand() % 3 + 1;
       buildingTypes[i].push_back(bType);
-      float randomX = (rand() % (BlockSize - 2)) + 1;
-      float randomZ = (rand() % (BlockSize - 2)) + 1;
-      randomPositions[i].push_back(Vector(randomX, randomZ));
+      int random_x = rand() % BlockSize;
+      if ((random_x % 2) == 0)
+        random_x *= -1;
+      int random_z = rand() % BlockSize;
+      if ((random_z % 2) == 0)
+        random_z *= -1;
+      randomPositions[i].push_back(Vector(random_x, random_z));
     }
   }
 }

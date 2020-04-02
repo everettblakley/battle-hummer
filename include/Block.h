@@ -89,7 +89,7 @@ void drawBlock(Vector topLeft, Vector bottomRight, std::vector<int> buildings,
     // float rand_x = topLeft.x + randomPositions[i].x;
     // float rand_z = bottomRight.z - randomPositions[i].z;
     
-    glTranslatef(x_mid, 0.25, z_mid);
+    glTranslatef(x_mid + randomPositions[i].x, 0.25, z_mid + randomPositions[i].z);
     drawBuilding(buildings[i]);
     
   }

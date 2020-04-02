@@ -93,7 +93,6 @@ void drawSphereBuilding(float rotationAngle) {
    glRotatef(90, 1.0, 0.0, 0.0);
    glutWireSphere(2.025, 30, 30);
 
-
    glTranslatef(0.0, 0.0, -1.5);
    glRotatef(-rotationAngle, 0.0, 0.0, 1.0);
    glRotatef(210.0, 1.0, 0.0, 0.0);
