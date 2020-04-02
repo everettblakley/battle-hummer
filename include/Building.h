@@ -2,6 +2,7 @@
 * CPSC 3710 Spring 2020
 * Copyright 2019 Everett Blakley
 * Everett Blakley <everett.blakley@uleth.ca>
+* Logan Wilkie <logan.wilkie@uleth.ca>
 */
 
 #ifndef BUILDING_H
@@ -78,7 +79,7 @@ void drawCylinderBuilding(float rotationAngle) {
    glTranslatef(0.0, 0.0, 8.0);
    glutWireSphere(0.80, 9, 40);
    
-   glRotatef(rotationAngle, 0.0, 0.0, 1.0);
+   glRotatef(rotationAngle * 0.75, 0.0, 0.0, 1.0);
    glutWireCube(1.5025);
    glColor3f(0.15, 0.15, 0.15);
    glutSolidCube(1.5);
@@ -94,7 +95,7 @@ void drawSphereBuilding(float rotationAngle) {
    glutWireSphere(2.025, 30, 30);
 
    glTranslatef(0.0, 0.0, -1.5);
-   glRotatef(-rotationAngle, 0.0, 0.0, 1.0);
+   glRotatef(rotationAngle, 0.0, 0.0, 1.0);
    glRotatef(210.0, 1.0, 0.0, 0.0);
    gluCylinder(gluNewQuadric(), 0.4, 0.4, 1.5, 20, 20);
 }

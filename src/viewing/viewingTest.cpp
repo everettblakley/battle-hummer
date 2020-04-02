@@ -110,10 +110,10 @@ void setProjection(void)
 
 void drawDebugInformation(void)
 {
-  if (!displayDebugInformation)
-  {
-    return;
-  }
+  // if (!displayDebugInformation)
+  // {
+  //   return;
+  // }
   glLoadIdentity();
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity();

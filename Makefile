@@ -36,26 +36,27 @@ $(APP_DIR)/$(TARGET): $(OBJECTS)
 	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(TARGET) $^ $(LDFLAGS)
 
-# Target to build the streets program
-STREETS_DIR     := src/streets
-STREETS_TARGET  := streets
-STREETS_SRC     := \
-	$(wildcard $(STREETS_DIR)/*.cpp)
+# Target to build the main Battle Hummer program
+BATTLEHUMMER_DIR     := src/battleHummer
+BATTLEHUMMER_TARGET  := battleHummer
+BATTLEHUMMER_SRC     := \
+	$(wildcard $(BATTLEHUMMER_DIR)/*.cpp) \
+	$(UTILS)
 
-STREETS_OBJS    := $(STREETS_SRC:%.cpp=$(OBJ_DIR)/%.o)
-$(APP_DIR)/$(STREETS_TARGET): $(STREETS_OBJS)
+BATTLEHUMMER_OBJS    := $(BATTLEHUMMER_SRC:%.cpp=$(OBJ_DIR)/%.o)
+$(APP_DIR)/$(BATTLEHUMMER_TARGET): $(BATTLEHUMMER_OBJS)
 	@mkdir -p $(@D)
-	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(STREETS_TARGET) $^ $(LDFLAGS)
+	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(BATTLEHUMMER_TARGET) $^ $(LDFLAGS)
 	
-streets: build $(APP_DIR)/$(STREETS_TARGET)
-	$(APP_DIR)/$(STREETS_TARGET)
+battleHummer: build $(APP_DIR)/$(BATTLEHUMMER_TARGET)
+	$(APP_DIR)/$(BATTLEHUMMER_TARGET)
 
 # Target to build the blocks program
 BLOCKS_DIR     := src/block
 BLOCKS_TARGET  := blocks
 BLOCKS_SRC     := \
 	$(wildcard $(BLOCKS_DIR)/*.cpp) \
-	$(UTILS) 
+	$(UTILS)
 
 BLOCKS_OBJS    := $(BLOCKS_SRC:%.cpp=$(OBJ_DIR)/%.o)
 $(APP_DIR)/$(BLOCKS_TARGET): $(BLOCKS_OBJS)

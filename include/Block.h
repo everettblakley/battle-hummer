@@ -2,6 +2,7 @@
 * CPSC 3710 Spring 2020
 * Copyright 2019 Everett Blakley
 * Everett Blakley <everett.blakley@uleth.ca>
+* Logan Wilkie <logan.wilkie@uleth.ca>
 */
 
 #ifndef BLOCK_H
@@ -19,21 +20,20 @@
 
 using std::vector;
 
-float AntennaRotation = 0.0;
 
-void drawBuilding(int type)
+void drawBuilding(int type, float antennaRotation)
 {
    if (type == 1)
       drawSquareBuilding();
    else if (type == 2)
-      drawCylinderBuilding(AntennaRotation);
+      drawCylinderBuilding(antennaRotation);
    else
-      drawSphereBuilding(2.0 * AntennaRotation);
+      drawSphereBuilding(2.0 * antennaRotation);
 }
 
     // Draws a square block using the top left and bottom right (x, z) coordinate
 void drawBlock(Vector topLeft, Vector bottomRight, std::vector<int> buildings, 
-    std::vector<Vector> randomPositions, float elevation = 1.0) {
+    std::vector<Vector> randomPositions, float spin, float elevation = 1.0) {
   glTranslatef(0.0f, elevation, 0.0f);
 
   // Top surface
@@ -86,13 +86,9 @@ void drawBlock(Vector topLeft, Vector bottomRight, std::vector<int> buildings,
 
   for (unsigned int i = 0; i < buildings.size(); i++) {
     glLoadIdentity();
-    // float rand_x = topLeft.x + randomPositions[i].x;
-    // float rand_z = bottomRight.z - randomPositions[i].z;
-    
     glTranslatef(x_mid + randomPositions[i].x, elevation, z_mid + randomPositions[i].z);
-    drawBuilding(buildings[i]);
+    drawBuilding(buildings[i], spin);
     
   }
-  AntennaRotation = fmod(AntennaRotation + 0.00625, 360.0);
 }
 #endif // BLOCK_H
