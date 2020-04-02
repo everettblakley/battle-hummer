@@ -17,27 +17,23 @@
 #include "Utils.h"
 #include "Building.h"
 
+using std::vector;
+
 float AntennaRotation = 0.0;
 
-enum BuildingType
+void drawBuilding(int type)
 {
-  SQUARE = 1,
-  CYLINDER = 2,
-  SPHERE = 3
-};
-
-void drawBuilding(BuildingType type)
-{
-   if (type == SQUARE)
+   if (type == 1)
       drawSquareBuilding();
-   else if (type == CYLINDER)
+   else if (type == 2)
       drawCylinderBuilding(AntennaRotation);
    else
-      drawSphereBuilding(AntennaRotation);
+      drawSphereBuilding(2.0 * AntennaRotation);
 }
 
     // Draws a square block using the top left and bottom right (x, z) coordinate
-void drawBlock(Vector topLeft, Vector bottomRight, float elevation = 1.0) {
+void drawBlock(Vector topLeft, Vector bottomRight, std::vector<int> buildings, 
+    std::vector<Vector> randomPositions, float elevation = 1.0) {
   glTranslatef(0.0f, elevation, 0.0f);
 
   // Top surface
@@ -84,13 +80,19 @@ void drawBlock(Vector topLeft, Vector bottomRight, float elevation = 1.0) {
   glVertex3f(bottomRight.x, elevation, topLeft.z);
   glEnd();
 
-  AntennaRotation = fmod(AntennaRotation + 0.025, 360.0);
+  float x_mid = (topLeft.x + bottomRight.x)/2.0f;
+  float z_mid = (topLeft.z + bottomRight.z)/2.0f;
 
-  // for (int i = 0; i < numBuildings; i++) {
-    float x_mid = (topLeft.x + bottomRight.x)/2.0f;
-    float z_mid = (topLeft.z + bottomRight.z)/2.0f;
+
+  for (unsigned int i = 0; i < buildings.size(); i++) {
+    glLoadIdentity();
+    // float rand_x = topLeft.x + randomPositions[i].x;
+    // float rand_z = bottomRight.z - randomPositions[i].z;
+    
     glTranslatef(x_mid, 0.25, z_mid);
-    drawCylinderBuilding(AntennaRotation);
-  // }
+    drawBuilding(buildings[i]);
+    
+  }
+  AntennaRotation = fmod(AntennaRotation + 0.025, 360.0);
 }
 #endif // BLOCK_H

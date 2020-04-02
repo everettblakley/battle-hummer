@@ -26,12 +26,18 @@ static Vector lookat = Vector();
 int WindowWidth = 1000;
 int WindowHeight = 1000;
 
+int BlockSize = 10;
+
 int GroundSize = 20;
 
 vector<float> xCoords = {-20.0f, -10.0f, 0.0f, 10.0f, 20.0f};
 vector<float> zCoords = {-20.0f, -10.0f, 0.0f, 20.0f};
 
-void setProjection(void) {
+vector<int> buildingTypes[5];
+vector<Vector> randomPositions[5];
+
+void setProjection(void)
+{
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity();
   gluPerspective(fieldOfView, (GLfloat)WindowWidth / (GLfloat)WindowWidth, 0.1f, 100.0f);
@@ -41,7 +47,8 @@ void setProjection(void) {
             0.0, 1.0, 0.0);
 }
 
-void display(void) {
+void display(void)
+{
   glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
   glMatrixMode(GL_MODELVIEW);
   glLoadIdentity();
@@ -55,19 +62,20 @@ void display(void) {
   glVertex3i(-GroundSize, 0, -GroundSize);
   glEnd();
 
-  drawBlock({5.0, 5.0}, {-5.0, -5.0}, 0.25);
+
+  drawBlock({5.0, 5.0}, {-5.0, -5.0}, buildingTypes[0], randomPositions[0], 0.25);
   glLoadIdentity();
 
-  drawBlock({15.0, 15.0}, {5.0, 5.0}, 0.25);
+  drawBlock({15.0, 15.0}, {5.0, 5.0}, buildingTypes[1], randomPositions[1], 0.25);
   glLoadIdentity();
 
-  drawBlock({5.0, -15.0}, {15.0, -5.0}, 0.25);
+  drawBlock({5.0, -15.0}, {15.0, -5.0}, buildingTypes[2], randomPositions[2], 0.25);
   glLoadIdentity();
 
-  drawBlock({-15.0, 5.0}, {-5.0, 15.0}, 0.25);
+  drawBlock({-15.0, 5.0}, {-5.0, 15.0}, buildingTypes[3], randomPositions[3], 0.25);
   glLoadIdentity();
 
-  drawBlock({-15.0, -15.0}, {-5.0, -5.0}, 0.25);
+  drawBlock({-15.0, -15.0}, {-5.0, -5.0}, buildingTypes[4], randomPositions[4], 0.25);
   glLoadIdentity();
 
   glFlush();
@@ -80,20 +88,20 @@ void mouseControl(int button, int state, int x, int y)
 {
   switch (button)
   {
-    case 3:
-      if (state == GLUT_DOWN)
-      {
-        fieldOfView += 5.0f;
-        printf("%f\n", fieldOfView);
-      }
-      break;
-    case 4:
-      if (state == GLUT_DOWN)
-      {
-        fieldOfView -= 5.0f;
-        printf("%f\n", fieldOfView);
-      }
-      break;
+  case 3:
+    if (state == GLUT_DOWN)
+    {
+      fieldOfView += 5.0f;
+      printf("%f\n", fieldOfView);
+    }
+    break;
+  case 4:
+    if (state == GLUT_DOWN)
+    {
+      fieldOfView -= 5.0f;
+      printf("%f\n", fieldOfView);
+    }
+    break;
   default:
     printf("Mouse clicked %d\n", button);
     break;
@@ -163,8 +171,20 @@ void init(void)
   glEnable(GL_BLEND);
   glEnable(GL_CULL_FACE);
   glCullFace(GL_BACK);
-}
 
+  for (int i = 0; i < 5; i++)
+  {
+    int nb = rand() % 3 + 1;
+    for (int j = 0; j < nb; j++)
+    {
+      int bType = rand() % 3 + 1;
+      buildingTypes[i].push_back(bType);
+      float randomX = (rand() % (BlockSize - 2)) + 1;
+      float randomZ = (rand() % (BlockSize - 2)) + 1;
+      randomPositions[i].push_back(Vector(randomX, randomZ));
+    }
+  }
+}
 
 int main(int argc, char **argv)
 {

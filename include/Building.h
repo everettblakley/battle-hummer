@@ -72,10 +72,10 @@ void drawSquareBuilding() {
 void drawCylinderBuilding(float rotationAngle) {
    glColor3f(0.15, 0.15, 0.15);
    glRotatef(-90.0, 1.0, 0.0, 0.0);
-   gluCylinder(gluNewQuadric(), 0.35, 0.35, 4.0, 30, 30);
+   gluCylinder(gluNewQuadric(), 0.35, 0.35, 8.0, 30, 30);
 
    glColor3f(1.00, 0.0, 0.0);
-   glTranslatef(0.0, 0.0, 4.0);
+   glTranslatef(0.0, 0.0, 8.0);
    glutWireSphere(0.80, 9, 40);
    
    glRotatef(rotationAngle, 0.0, 0.0, 1.0);
