@@ -74,35 +74,35 @@ void drawStreets(float scaleX, float scaleZ, int countX, int countZ = -1, float 
 void drawStreets(std::vector<float> xCoords, std::vector<float> zCoords, float streetWidth = -1)
 {
   glPushAttrib(GL_ENABLE_BIT);
-  glLineStipple(4, 0xAAAA);
+  glLineStipple(4, 0xBBBB);
   glEnable(GL_LINE_STIPPLE);
   for (unsigned int i = 0; i < xCoords.size(); i++)
   {
     for (unsigned int j = 0; j < zCoords.size(); j++)
     {
-      if (streetWidth > 0.0f)
-      {
-        glColor3f(0.5f, 0.5f, 0.5f);
-        glBegin(GL_QUADS);
-        glVertex3f(xCoords[i] + streetWidth/2, 0.0f, zCoords[j]   - streetWidth/2);
-        glVertex3f(xCoords[i] - streetWidth/2, 0.0f, zCoords[j]   - streetWidth/2);
-        glVertex3f(xCoords[i] - streetWidth/2, 0.0f, zCoords[j+1] + streetWidth/2);
-        glVertex3f(xCoords[i] + streetWidth/2, 0.0f, zCoords[j+1] + streetWidth/2);
-        glEnd();
+      // if (streetWidth > 0.0f)
+      // {
+      //   glColor3f(0.2f, 0.2f, 0.2f);
+      //   glBegin(GL_QUADS);
+      //   glVertex3f(xCoords[i] + streetWidth/2, 0.0f, zCoords[j]   - streetWidth/2);
+      //   glVertex3f(xCoords[i] - streetWidth/2, 0.0f, zCoords[j]   - streetWidth/2);
+      //   glVertex3f(xCoords[i] - streetWidth/2, 0.0f, zCoords[j+1] + streetWidth/2);
+      //   glVertex3f(xCoords[i] + streetWidth/2, 0.0f, zCoords[j+1] + streetWidth/2);
+      //   glEnd();
 
-        glBegin(GL_QUADS);
-        glVertex3f(xCoords[i+1] + streetWidth/2, 0.0f, zCoords[j] + streetWidth/2);
-        glVertex3f(xCoords[i+1] + streetWidth/2, 0.0f, zCoords[j] - streetWidth/2);
-        glVertex3f(xCoords[i]   - streetWidth/2, 0.0f, zCoords[j] - streetWidth/2);
-        glVertex3f(xCoords[i]   - streetWidth/2, 0.0f, zCoords[j] + streetWidth/2);
-        glEnd();
+      //   glBegin(GL_QUADS);
+      //   glVertex3f(xCoords[i+1] + streetWidth/2, 0.0f, zCoords[j] + streetWidth/2);
+      //   glVertex3f(xCoords[i+1] + streetWidth/2, 0.0f, zCoords[j] - streetWidth/2);
+      //   glVertex3f(xCoords[i]   - streetWidth/2, 0.0f, zCoords[j] - streetWidth/2);
+      //   glVertex3f(xCoords[i]   - streetWidth/2, 0.0f, zCoords[j] + streetWidth/2);
+      //   glEnd();
 
-      }
+      // }
 
       glColor3f((247.0f/255.0f), (181.0f/255.0f), 0);
       glBegin(GL_LINES);  
-      glVertex3f(xCoords[i], 0.0f, zCoords[j]);
-      glVertex3f(xCoords[i+1], 0.0f, zCoords[j]);
+      glVertex3f(xCoords[i], 0.5f, zCoords[j]);
+      glVertex3f(xCoords[i+1], 0.5f, zCoords[j]);
       glEnd();
 
       glBegin(GL_LINES);  

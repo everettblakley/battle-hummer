@@ -38,15 +38,6 @@ void display(void)
   hummer.draw();
 
   glPopMatrix();
-
-  glTranslatef(0.0, -2.0, 0.0);
-  glBegin(GL_QUADS);
-  glColor3f(0.1, 0.6, 0.2);
-  glVertex3f(-10.0, 0.0, -10.0);
-  glVertex3f(-10.0, 0.0, 10.0);
-  glVertex3f(10.0, 0.0, 10.0);
-  glVertex3f(10.0, 0.0, -10.0);
-  glEnd();
   glutSwapBuffers();
 
   hummer.update();

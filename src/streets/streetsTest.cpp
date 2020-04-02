@@ -15,6 +15,7 @@
 
 #include "Streets.h"
 #include "Vector.h"
+#include "Block.h"
 
 using namespace std;
 
@@ -25,17 +26,21 @@ static Vector lookat = Vector();
 int WindowWidth = 1000;
 int WindowHeight = 1000;
 
+int BlockSize = 5;
+
 int GroundSize = 20;
 
-vector<float> xCoords = {-20.0f, -10.0f, 0.0f, 10.0f, 20.0f};
-vector<float> zCoords = {-20.0f, -10.0f, 0.0f, 20.0f};
+vector<float> xCoords;
+vector<float> zCoords;
+
+vector<int> buildingTypes[400];
+vector<Vector> randomPositions[400];
 
 void setProjection(void)
 {
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity();
   gluPerspective(fieldOfView, (GLfloat)WindowWidth / (GLfloat)WindowWidth, 0.1f, 100.0f);
-
   gluLookAt(eye.x, eye.y, eye.z,
             eye.x, -5.0f, eye.z-50,
             0.0, 1.0, 0.0);
@@ -47,20 +52,40 @@ void display(void)
   glMatrixMode(GL_MODELVIEW);
   glLoadIdentity();
 
-  glColor4f(0.1, 0.1, 0.1, 0.5);
+  glColor3f(0.20, 0.20, 0.20);
 
   glBegin(GL_QUADS);
-  glVertex3i(-GroundSize, 0, GroundSize);
-  glVertex3i(GroundSize, 0, GroundSize);
-  glVertex3i(GroundSize, 0, -GroundSize);
-  glVertex3i(-GroundSize, 0, -GroundSize);
+  glVertex3i(-142, 0.0, -142);
+  glVertex3i(-142, 0.0, 142);
+  glVertex3i(142, 0.0, 142);
+  glVertex3i(142, 0.0, -142);
   glEnd();
 
-  // glTranslatef(-15.0f, 0.0f, -15.0f);
-  // drawStreets(2 * 15, 2 * 15, 5, 8);
+  glColor3f((247.0f/255.0f), (181.0f/255.0f), 0);
+  glPushAttrib(GL_ENABLE_BIT);
+  glLineStipple(4, 0xF0F0);
+  glEnable(GL_LINE_STIPPLE);
+    for (int i = 0; i <= 20; i++) {
+      glBegin(GL_LINES);
+        glVertex3f(-140 + (i * 14.0), 0.05, -140);
+        glVertex3f(-140 + (i * 14.0), 0.05, 140);
+  
+        glVertex3f(-140, 0.05, -140 + (i * 14.0));
+        glVertex3f(140, 0.05, -140 + (i * 14.0));
+      glEnd();
+    }
+  glPopAttrib();
 
   glLoadIdentity();
-  drawStreets(xCoords, zCoords, 2);
+  // drawStreets(xCoords, zCoords, 4); // Draw the Yellow Lines. or...
+  // Draw the Yellow Lines:
+  for (int i = 0; i < 20; i ++) {
+    for (int j = 0; j < 20; j++) {
+      Vector v = {-138 + (14 * i), -138 + (14 * j)};
+      glLoadIdentity();
+      drawBlock(v, {v.x + 10, v.z + 10}, buildingTypes[i * 19 + j], randomPositions[i * 19 + j], 0.25);
+    }
+  }
 
   glFlush();
   glutSwapBuffers();
@@ -70,7 +95,8 @@ void display(void)
 
 void init(void)
 {
-  glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+  srand(time(NULL));
+  glClearColor(0.0f, 0.0f, 0.1f, 1.0f);
   glClearDepth(1.0f);
   glEnable(GL_DEPTH_TEST);
   glDepthFunc(GL_LESS);
@@ -108,15 +134,15 @@ void mouseControl(int button, int state, int x, int y)
 
 void specialKeyControl(int key, int x, int y)
 {
-  float change = 5.0f;
+  float change = 3.5f;
   switch (key)
   {
   case GLUT_KEY_UP:
-    eye.z += change;
+    eye.z -= change;
     glutPostRedisplay();
     break;
   case GLUT_KEY_DOWN:
-    eye.z -= change;
+    eye.z += change;
     glutPostRedisplay();
     break;
   case GLUT_KEY_LEFT:
@@ -158,12 +184,34 @@ void reshape(int w, int h)
 
 int main(int argc, char **argv)
 {
+   for (float i = -140.0; i <= 140.0; i += 14.0) {
+    for (float j = -140.0; j <= 140.0; j += 14.0) {
+        xCoords.push_back(i);
+        zCoords.push_back(j);
+    }
+  }
+
+  for (int i = 0; i < 400; i++)
+  {
+    int nb = rand() % 4;
+    for (int j = 0; j < nb; j++)
+    {
+      int bType = rand() % 3 + 1;
+      buildingTypes[i].push_back(bType);
+      int random_x = rand() % 4;
+      if ((random_x % 2) == 0)
+        random_x *= -1;
+      int random_z = rand() % 4;
+      if ((random_z % 2) == 0)
+        random_z *= -1;
+      randomPositions[i].push_back(Vector(random_x, random_z));
+    }
+  }
 
   glutInit(&argc, argv);
   int initial_width = glutGet(GLUT_WINDOW_WIDTH) | WindowWidth;
   int initial_height = glutGet(GLUT_WINDOW_HEIGHT) | WindowHeight;
-
-  glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA);
+  glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA | GLUT_DEPTH);
   glutInitWindowSize(initial_width, initial_height);
   glutCreateWindow(PROGRAM_TITLE);
 

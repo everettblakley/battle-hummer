@@ -37,7 +37,7 @@ void drawBlock(Vector topLeft, Vector bottomRight, std::vector<int> buildings,
   glTranslatef(0.0f, elevation, 0.0f);
 
   // Top surface
-  glColor3f(0.5f, 0.5f, 0.5f);
+  glColor3f(0.1f, 0.1f, 0.1f);
   glBegin(GL_QUADS);
   glVertex3f(bottomRight.x, 0.0f, bottomRight.z);
   glVertex3f(bottomRight.x, 0.0f, topLeft.z);
@@ -48,7 +48,7 @@ void drawBlock(Vector topLeft, Vector bottomRight, std::vector<int> buildings,
   glTranslatef(0.0f, -elevation, 0.0f);
 
   // Front surface
-  glColor3f(0.2f, 0.2f, 0.2f);
+  glColor3f(0.125f, 0.125f, 0.125f);
   glBegin(GL_QUADS);
   glVertex3f(topLeft.x, elevation, bottomRight.z);
   glVertex3f(topLeft.x, 0.0f, bottomRight.z);
@@ -89,10 +89,10 @@ void drawBlock(Vector topLeft, Vector bottomRight, std::vector<int> buildings,
     // float rand_x = topLeft.x + randomPositions[i].x;
     // float rand_z = bottomRight.z - randomPositions[i].z;
     
-    glTranslatef(x_mid + randomPositions[i].x, 0.25, z_mid + randomPositions[i].z);
+    glTranslatef(x_mid + randomPositions[i].x, elevation, z_mid + randomPositions[i].z);
     drawBuilding(buildings[i]);
     
   }
-  AntennaRotation = fmod(AntennaRotation + 0.025, 360.0);
+  AntennaRotation = fmod(AntennaRotation + 0.00625, 360.0);
 }
 #endif // BLOCK_H

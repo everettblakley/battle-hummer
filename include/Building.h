@@ -41,7 +41,7 @@ void drawSquareBuilding() {
       glVertex3f( 1.0000,  6.0000, -1.0000);  
    glEnd();
 
-   glColor3f(0.7, 0.7, 0.1);
+   glColor3f(0.76, 0.67, 0.1);
    glScalef(2.0, 1.0, 1.0);
    glTranslatef(0.0, 1.0, 0.0);
    glutSolidCube(1.015);
