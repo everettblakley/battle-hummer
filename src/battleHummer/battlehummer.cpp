@@ -217,7 +217,6 @@ void reshape(int w, int h)
 
 void init(void)
 {
-  srand(time(NULL));
   glClearColor(0.0f, 0.0f, 0.075f, 1.0f);
   glClearDepth(1.0f);
   glEnable(GL_DEPTH_TEST);
@@ -232,6 +231,7 @@ void init(void)
 
 int main(int argc, char **argv)
 {
+  srand(time(NULL));
   // Randomize Buildings
   for (int i = 0; i < 400; i++)
   {
