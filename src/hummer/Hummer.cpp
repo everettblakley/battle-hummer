@@ -126,33 +126,33 @@ void Hummer::draw(void)
 
   // Back Window
   glVertex3f(-1.0 + 0.1, 1.501, -3.0);
-  glVertex3f(-0.83333 + 0.1, 2.1667, -1.0);
-  glVertex3f(0.833333 - 0.1, 2.1667, -1.0);
+  glVertex3f(-0.83333 + 0.1, 2.1680, -1.0);
+  glVertex3f(0.833333 - 0.1, 2.1680, -1.0);
   glVertex3f(1.0 - 0.1, 1.501, -3.0);
 
   // Left Window - Back Portion
-  glVertex3f(-0.78129, 2.3751, 0.0);
-  glVertex3f(-0.87000, 2.0225, -1.0);
-  glVertex3f(-0.96879, 1.6251, -1.0);
-  glVertex3f(-0.96879, 1.6251, 0.0);
+  glVertex3f(-0.78145, 2.3765, 0.0);
+  glVertex3f(-0.87025, 2.0235, -1.0);
+  glVertex3f(-0.96890, 1.6265, -1.0);
+  glVertex3f(-0.96890, 1.6265, 0.0);
 
   // Right Window - Back Portion
-  glVertex3f(0.78129, 2.3751, 0.0);
-  glVertex3f(0.96879, 1.6251, 0.0);
-  glVertex3f(0.96879, 1.6251, -1.0);
-  glVertex3f(0.87000, 2.0225, -1.0);
+  glVertex3f(0.78145, 2.3765, 0.0);
+  glVertex3f(0.96890, 1.6265, 0.0);
+  glVertex3f(0.96890, 1.6265, -1.0);
+  glVertex3f(0.87025, 2.0235, -1.0);
   glEnd();
 
   glBegin(GL_TRIANGLES);
   // Left Window - Front Portion
-  glVertex3f(-0.78129, 2.3751, 0.0);
-  glVertex3f(-0.96879, 1.6251, 0.0);
-  glVertex3f(-0.96879, 1.6251, 1.33333);
+  glVertex3f(-0.78145, 2.3765, 0.0);
+  glVertex3f(-0.96890, 1.6265, 0.0);
+  glVertex3f(-0.96890, 1.6265, 1.33333);
 
   // Right Window - Front Portion
-  glVertex3f(0.78129, 2.3751, 0.0);
-  glVertex3f(0.96879, 1.6251, 1.33333);
-  glVertex3f(0.96879, 1.6251, 0.0);
+  glVertex3f(0.78145, 2.3765, 0.0);
+  glVertex3f(0.96890, 1.6265, 1.33333);
+  glVertex3f(0.96890, 1.6265, 0.0);
   glEnd();
 
   // Lights / License Plate

@@ -20,7 +20,7 @@ public:
   float rotation = 0.0f;
   float angleDelta = 1.0f;
 
-  Hummer() : position(), velocity(), angle(0) {}
+  Hummer() : position(), velocity(), angle(180) {}
   Hummer(Vector pos) : position(pos), velocity(), angle(0) {}
 
   void move(int direction)
@@ -57,13 +57,13 @@ public:
 
 private:
   float antennaRotate = 0.0;
-  float antennaSpeed = 0.50;
+  float antennaSpeed = 0.80;
   float outerAntennaRotate = 30.0;
-  float outerAntennaSpeed = 0.85;
+  float outerAntennaSpeed = 1.35;
   float midAntennaRotate = 0.0;
-  float midAntennaSpeed = 1.15;
+  float midAntennaSpeed = 1.55;
   float innerAntennaRotate = 0.0;
-  float innerAntennaSpeed = 1.45;
+  float innerAntennaSpeed = 2.05;
   float tireAngle = 0.0;
 };
 
