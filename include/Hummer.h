@@ -21,7 +21,7 @@ public:
   float angleDelta = 1.0f;
 
   Hummer() : position(), velocity(), angle(180) {}
-  Hummer(Vector pos) : position(pos), velocity(), angle(0) {}
+  Hummer(Vector pos) : position(pos), velocity(), angle(180) {}
 
   void move(int direction)
   {

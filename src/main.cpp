@@ -18,6 +18,7 @@
 #include "Block.h"
 #include "Utils.h"
 #include "Hummer.h"
+#include "Streets.h"
 
 // using namespace std;
 using std::vector;
@@ -39,7 +40,7 @@ bool paused = false;
 vector<int> buildingTypes[400];
 vector<Vector> randomPositions[400];
 
-Hummer hummer = Hummer();
+Hummer hummer = Hummer({0.0, 0.0});
 int defaultViewState = GLUT_KEY_F1;
 int viewState = defaultViewState;
 
@@ -49,7 +50,7 @@ void getViewState(void)
   {
   /* Look Forward (default) */
   case GLUT_KEY_F1 || GLUT_KEY_F4:
-    eye = Vector(hummer.position.x, 3.0f, hummer.position.z);
+    eye = Vector(hummer.position.x, 1.5f, hummer.position.z);
     lookat = (Vector(hummer.angle) * -100) + eye;
     break;
   /* Look right*/
@@ -107,7 +108,7 @@ void setProjection(void)
   // getViewState();
 
   gluLookAt(eye.x, eye.y, eye.z,
-            eye.x, 2.0, eye.z-50,
+            eye.x, 0.0, eye.z - 50,
             0.0, 1.0, 0.0); 
 }
 
@@ -117,31 +118,8 @@ void display(void)
   glMatrixMode(GL_MODELVIEW);
   glLoadIdentity();
 
-  glColor3f(0.20, 0.20, 0.20);
-
-  // Create base
-  glBegin(GL_QUADS);
-  glVertex3i(-142, 0.0, -142);
-  glVertex3i(-142, 0.0, 142);
-  glVertex3i(142, 0.0, 142);
-  glVertex3i(142, 0.0, -142);
-  glEnd();
-
-  // Draw the Traffic Lines:
-  glColor3f((247.0f/255.0f), (181.0f/255.0f), 0);
-  glPushAttrib(GL_ENABLE_BIT);
-  glLineStipple(4, 0xF0F0);
-  glEnable(GL_LINE_STIPPLE);
-    for (int i = 0; i <= 20; i++) {
-      glBegin(GL_LINES);
-        glVertex3f(-140 + (i * 14.0), 0.05, -140);
-        glVertex3f(-140 + (i * 14.0), 0.05, 140);
-  
-        glVertex3f(-140, 0.05, -140 + (i * 14.0));
-        glVertex3f(140, 0.05, -140 + (i * 14.0));
-      glEnd();
-    }
-  glPopAttrib();
+  // Draw the Streets: Map Base and Traffic Lines
+  drawStreets();
 
   // Draw the Blocks
   glLoadIdentity();
@@ -155,7 +133,7 @@ void display(void)
     }
   }
 
-  // Draw the hummer
+  // Draw the Hummer
   glLoadIdentity();
   glTranslatef(hummer.position.x, -0.25, hummer.position.z);
   glRotatef(-hummer.angle, 0, 1, 0);
@@ -234,6 +212,8 @@ void keyboardControl(unsigned char key, int x, int y)
         if (eye.x == -140.0 || eye.x == 140.0 || eye.z == -140.0 || eye.z == 140.0) {
           eye.x = 0.0;
           eye.z = 0.0;
+          hummer.position.x = 0;
+          hummer.position.z = 0;
         }
         break;
       case 119:
@@ -260,24 +240,28 @@ void specialKeyControl(int key, int x, int y)
     case GLUT_KEY_UP:
       if (fmod(fabs(eye.x), 14.0) == 0.0 && eye.z > -140) {
           eye.z -= change;
+          hummer.position.z -= change;
       }
       glutPostRedisplay();
       break;
     case GLUT_KEY_DOWN:
       if (fmod(fabs(eye.x), 14.0) == 0.0 && eye.z < 140) {
           eye.z += change;
+          hummer.position.z += change;
       }
       glutPostRedisplay();
       break;
     case GLUT_KEY_LEFT:
       if (fmod(fabs(eye.z), 14.0) == 0.0 && eye.x > -140) {
           eye.x -= change;
+          hummer.position.x -= change;
       }
       glutPostRedisplay();
       break;
     case GLUT_KEY_RIGHT:
       if (fmod(fabs(eye.z), 14.0) == 0.0 && eye.x < 140) {
           eye.x += change;
+          hummer.position.x += change;
       }
 
       glutPostRedisplay();

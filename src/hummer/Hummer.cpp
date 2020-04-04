@@ -346,5 +346,10 @@ void Hummer::draw(void)
 
   glPopMatrix();
   glPopMatrix();
+
+  outerAntennaRotate += outerAntennaSpeed;
+  midAntennaRotate += midAntennaSpeed;
+  innerAntennaRotate += innerAntennaSpeed;
+  antennaRotate += antennaSpeed;
 }
 
