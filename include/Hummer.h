@@ -8,6 +8,7 @@
 #define HUMMER_H
 
 #include "Vector.h"
+#include <math.h>
 #include <GL/glut.h>
 
 class Hummer
@@ -27,8 +28,31 @@ public:
   {
     if (direction == 1 || direction == -1)
     {
-      Vector acceleration = Vector(angle) * ((float)direction * movement);
-      velocity += acceleration;
+      if (fmod(fabs(angle), 360.0) == 0.0)
+      {
+        if (direction == 1 && position.z != 140.0)
+          position.z += 3.5;
+        else if (direction == -1 && position.z != -140.0)
+          position.z -= 3.5;
+      } 
+      else if (fmod(fabs(angle), 180.0) == 0.0) {
+        if (direction == 1 && position.z != -140.0)
+          position.z -= 3.5;
+        else if (direction == -1 && position.z != 140.0)
+          position.z += 3.5;
+      }
+      else if (fmod(fabs(angle), 270.0) == 0.0) {
+        if (direction == 1 && position.x != -140.0)
+          position.x -= 3.5;
+        else if (direction == -1 && position.x != 140.0)
+          position.x += 3.5;
+      }
+      else if (fmod(fabs(angle), 90.0) == 0.0) {
+        if (direction == 1 && position.x != 140.0)
+          position.x += 3.5;
+        else if (direction == -1 && position.x != -140.0)
+          position.x -= 3.5;
+      }
     }
   }
 

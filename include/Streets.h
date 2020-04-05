@@ -19,9 +19,16 @@
 
     // Create base
     glBegin(GL_QUADS);
+    // glColor3f(1.0, 0.0, 0.0);
     glVertex3i(-142, 0.0, -142);
+
+    // glColor3f(0.0, 1.0, 0.0);
     glVertex3i(-142, 0.0, 142);
+
+    // glColor3f(1.0, 0.0, 1.0);
     glVertex3i(142, 0.0, 142);
+    
+    // glColor3f(0.0, 0.0, 1.0);
     glVertex3i(142, 0.0, -142);
     glEnd();
 

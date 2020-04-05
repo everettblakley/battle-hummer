@@ -27,9 +27,10 @@
 using std::vector;
 
 //****** GLOBAL VARIABLES - DO NOT DELETE WITHOUT AGREEMENT ******************
-static float fieldOfView = 45.0f;
+static float fieldOfView = 165.0f;
 static Vector eye = Vector(0.0, 2.0, 0.0);
 static Vector lookat = Vector();
+static Vector up = Vector({0.0, 1.0, 0.0});
 
 int WindowWidth = 1200;
 int WindowHeight = 1000;
@@ -43,58 +44,108 @@ bool paused = false;
 vector<int> buildingTypes[400];
 vector<Vector> randomPositions[400];
 
-Hummer hummer = Hummer({0.0, 0.0});
-int defaultViewState = GLUT_KEY_F1;
+Hummer hummer = Hummer();
+int defaultViewState = GLUT_KEY_F4;
 int viewState = defaultViewState;
+
+float offset = 15.0f;
+
+bool displayDebugInformation = false;
 
 void getViewState(void)
 {
   switch (viewState)
   {
   /* Look Forward (default) */
-  case GLUT_KEY_F1 || GLUT_KEY_F4:
+  case GLUT_KEY_F1:
     eye = Vector(hummer.position.x, 1.5f, hummer.position.z);
     lookat = (Vector(hummer.angle) * -100) + eye;
+    up = Vector({0.0, 1.0, 0.0});
     break;
   /* Look right*/
   case GLUT_KEY_F2:
     eye = Vector(hummer.position.x, 2.0f, hummer.position.z);
     lookat = (Vector(hummer.angle + 90) * 100) + eye;
+    up = Vector({0.0, 1.0, 0.0});
     break;
   /* Look left */
   case GLUT_KEY_F3:
     eye = Vector(hummer.position.x, 2.0f, hummer.position.z);
     lookat = (Vector(hummer.angle - 90) * 100) + eye;
+    up = Vector({0.0, 1.0, 0.0});
     break;
+  /* Top down, for now */
+  case GLUT_KEY_F4:
+  {
+    lookat = hummer.position;
+    up = Vector({0.0, 0.0, -1.0});
+    eye = Vector({hummer.position.x, 20, hummer.position.z});
+    break;
+  }
   /* Look at truck from back right (near) */
   case GLUT_KEY_F5:
   {
     lookat = hummer.position;
-    Vector angle = Vector(hummer.angle);
-    eye = Vector(hummer.position.x * angle.x - 20.0f, 20.0f, hummer.position.z * angle.z - 20.0f);
+    eye = Vector(hummer.position.x + offset, offset, hummer.position.z + offset);
+    up = Vector({0.0, 1.0, 0.0});
     break;
   }
   /* Look at truck from front right (near) */
   case GLUT_KEY_F6:
+  {
+    lookat = hummer.position;
+    eye = Vector(hummer.position.x + offset, offset, hummer.position.z - offset);
+    up = Vector({0.0, 1.0, 0.0});
     break;
+  }
   /* Look at truck from front left (near) */
   case GLUT_KEY_F7:
+  {
+    lookat = hummer.position;
+    eye = Vector(hummer.position.x - offset, offset, hummer.position.z - offset);
+    up = Vector({0.0, 1.0, 0.0});
     break;
+  }
   /* Look at truck from back left (near) */
   case GLUT_KEY_F8:
+  {
+    lookat = hummer.position;
+    eye = Vector(hummer.position.x - offset, offset, hummer.position.z + offset);
+    up = Vector({0.0, 1.0, 0.0});
     break;
+  }
   /* Look at truck from back right (far) */
   case GLUT_KEY_F9:
+  {
+    lookat = hummer.position;
+    eye = Vector(hummer.position.x + 2.0 * offset, 2.0 * offset, hummer.position.z + 2.0 * offset);
+    up = Vector({0.0, 1.0, 0.0});
     break;
+  }
   /* Look at truck from front right (far) */
   case GLUT_KEY_F10:
+  {
+    lookat = hummer.position;
+    eye = Vector(hummer.position.x + 2.0 * offset, 2.0 * offset, hummer.position.z - 2.0 * offset);
+    up = Vector({0.0, 1.0, 0.0});
     break;
+  }
   /* Look at truck from front left (far) */
   case GLUT_KEY_F11:
+  {
+    lookat = hummer.position;
+    eye = Vector(hummer.position.x - 2.0 * offset, 2.0 * offset, hummer.position.z - 2.0 * offset);
+    up = Vector({0.0, 1.0, 0.0});
     break;
+  }
   /* Look at truck from back left (far) */
   case GLUT_KEY_F12:
+  {
+    lookat = hummer.position;
+    eye = Vector(hummer.position.x - 2.0 * offset, 2.0 * offset, hummer.position.z + 2.0 * offset);
+    up = Vector({0.0, 1.0, 0.0});
     break;
+  }
   default:
     viewState = defaultViewState;
     break;
@@ -105,13 +156,71 @@ void setProjection(void)
 {
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity();
-  gluPerspective(fieldOfView, (GLfloat)WindowWidth / (GLfloat)WindowWidth, 0.1f, 70.0f);
+  gluPerspective(fieldOfView, (GLfloat)WindowWidth / (GLfloat)WindowWidth, 0.1f, 100.0f);
 
   getViewState();
 
   gluLookAt(eye.x, eye.y, eye.z,
-            eye.x, 0.0, eye.z - 50,
-            0.0, 1.0, 0.0);
+            lookat.x, lookat.y, lookat.z,
+            up.x, up.y, up.z);
+}
+
+void drawDebugInformation(void)
+{
+  if (!displayDebugInformation)
+  {
+    return;
+  }
+  glLoadIdentity();
+  glMatrixMode(GL_PROJECTION);
+  glLoadIdentity();
+  glOrtho(0, WindowHeight, 0, WindowHeight, -1.0, 1.0);
+
+  glColor4f(1.0f, 1.0f, 1.0f, 1.0f);
+  char lookatString[50];
+  sprintf(lookatString, "Lookat: {%.2f, %.2f, %.2f}", lookat.x, lookat.y, lookat.z);
+  glRasterPos2i(10, WindowHeight - 20);
+  PrintString(GLUT_BITMAP_HELVETICA_12, lookatString);
+
+  char eyeString[50];
+  sprintf(eyeString, "Eye: {%.2f, %.2f, %.2f}", eye.x, eye.y, eye.z);
+  glRasterPos2i(10, WindowHeight - 36);
+  PrintString(GLUT_BITMAP_HELVETICA_12, eyeString);
+
+  char fovString[30];
+  sprintf(fovString, "Field of view: %.2f degrees", fieldOfView);
+  glRasterPos2i(10, WindowHeight - 52);
+  PrintString(GLUT_BITMAP_HELVETICA_12, fovString);
+
+  char viewStateString[20];
+  sprintf(viewStateString, "View State: %i", viewState);
+  glRasterPos2i(10, WindowHeight - 68);
+  PrintString(GLUT_BITMAP_HELVETICA_12, viewStateString);
+
+  char truckPositionString[50];
+  sprintf(truckPositionString, "Truck Position: {%.2f, %.2f, %.2f}", hummer.position.x, hummer.position.y, hummer.position.z);
+  glRasterPos2i(10, WindowHeight - 84);
+  PrintString(GLUT_BITMAP_HELVETICA_12, truckPositionString);
+
+  char truckAngleString[50];
+  sprintf(truckAngleString, "Truck Angle: %.2f degrees", hummer.angle);
+  glRasterPos2i(10, WindowHeight - 100);
+  PrintString(GLUT_BITMAP_HELVETICA_12, truckAngleString);
+
+  char truckVelocityString[50];
+  sprintf(truckVelocityString, "Truck Velocity: {%.2f, %.2f, %.2f}", hummer.velocity.x, hummer.velocity.y, hummer.velocity.z);
+  glRasterPos2i(10, WindowHeight - 116);
+  PrintString(GLUT_BITMAP_HELVETICA_12, truckVelocityString);
+
+  glColor4f(1.0f, 1.0f, 1.0f, 0.2f);
+  glTranslatef(0.0f, WindowHeight, 0.0f);
+  glRotatef(-90, 0, 0, 1);
+  glBegin(GL_QUADS);
+  glVertex2i(0, 0);
+  glVertex2i(0, 250);
+  glVertex2i(120, 250);
+  glVertex2i(120, 0);
+  glEnd();
 }
 
 void display(void)
@@ -121,8 +230,9 @@ void display(void)
   glLoadIdentity();
 
   // Draw the Streets: Map Base and Traffic Lines
+  // glRotatef(180, 1, 0, 0);
   drawStreets();
-  
+
   // Draw the Blocks
   glLoadIdentity();
   for (int i = 0; i < 20; i++)
@@ -139,8 +249,8 @@ void display(void)
 
   // Draw the Hummer
   glLoadIdentity();
-  glTranslatef(hummer.position.x, -0.25, hummer.position.z);
-  glRotatef(-hummer.angle, 0, 1, 0);
+  glTranslatef(hummer.position.x, 0.0, hummer.position.z);
+  glRotatef(hummer.angle, 0, 1, 0);
   hummer.draw();
 
   // Handle Pausing
@@ -154,14 +264,16 @@ void display(void)
     char lookatString[70];
     sprintf(lookatString, "-Paused-      Press P to resume, ESC to quit");
     glRasterPos2i(5, 5);
-    PrintString(GLUT_BITMAP_TIMES_ROMAN_24, lookatString);
+    PrintString(GLUT_BITMAP_HELVETICA_18, lookatString);
   }
+
+  drawDebugInformation();
+
+  setProjection();
+  hummer.update();
 
   glFlush();
   glutSwapBuffers();
-
-  setProjection();
-  // hummer.update();
 
   AntennaRotation = fmod(AntennaRotation + AntennaSpeed, 360.0);
 }
@@ -192,47 +304,49 @@ void mouseControl(int button, int state, int x, int y)
     }
   }
 }
-
 void keyboardControl(unsigned char key, int x, int y)
 {
-  if (key == 27)
+  if (key == 27) // Esc: Close program
   {
     glutDestroyWindow(WindowID);
     exit(1);
   }
 
-  if (key == 'p')
+  if (key == 'p') // P: Pause the Game
   {
     paused = !paused;
     AntennaSpeed = 1.75 - AntennaSpeed;
+  }
+
+  if (key == 'd')
+  {
+    displayDebugInformation = !displayDebugInformation;
   }
 
   if (!paused)
   {
     switch (key)
     {
-    case 97: // Drive the hummer forward: z
-      // hummer.move(-1);
+    case 97: // A: Drive the Hummer forwards
+      hummer.move(1);
       break;
-    case 113: // Turn the hummer to the left
-      // hummer.rotation = -90;
+    case 113: // Q: Turn the Hummer to the Left
+      hummer.rotation = 90;
       break;
-    case 114: // Return the hummer to 0,0 only when at the boundary: r
-      if (eye.x == -140.0 || eye.x == 140.0 || eye.z == -140.0 || eye.z == 140.0)
+    case 114: // R: Return the Hummer to the origin from the boundary
+      if (hummer.position.x == -140.0 || hummer.position.x == 140.0 || hummer.position.z == -140.0 || hummer.position.z == 140.0)
       {
-        eye.x = 0.0;
-        eye.z = 0.0;
         hummer.position.x = 0.0;
         hummer.position.z = 0.0;
+        hummer.angle = 0.0;
       }
       break;
-    case 119:
-      // hummer.rotation = 90;
+    case 119: // W: Turn the Hummer to the Right
+      hummer.rotation = -90;
       break;
-    case 122: // Drive the hummer forward: z
-      // hummer.move(1);
+    case 122: // Z: Drive the Hummer Backward
+      hummer.move(-1);
       break;
-
     default:
       printf("Key pressed: %d\n", key);
       break;
@@ -248,37 +362,26 @@ void specialKeyControl(int key, int x, int y)
     switch (key)
     {
     case GLUT_KEY_UP:
-      if (fmod(fabs(eye.x), 14.0) == 0.0 && eye.z > -140)
-      {
-        eye.z -= change;
-        hummer.position.z -= change;
-      }
-      glutPostRedisplay();
+        hummer.move(1);
+      // glutPostRedisplay();
       break;
     case GLUT_KEY_DOWN:
-      if (fmod(fabs(eye.x), 14.0) == 0.0 && eye.z < 140)
-      {
-        eye.z += change;
-        hummer.position.z += change;
-      }
-      glutPostRedisplay();
+        hummer.move(-1);
+      // glutPostRedisplay();
       break;
     case GLUT_KEY_LEFT:
-      if (fmod(fabs(eye.z), 14.0) == 0.0 && eye.x > -140)
+      if (fmod(fabs(hummer.position.z), 14.0) == 0.0 && fmod(fabs(hummer.position.x), 14.0) == 0.0)
       {
-        eye.x -= change;
-        hummer.position.x -= change;
+        hummer.rotation = 90;
       }
-      glutPostRedisplay();
+      // glutPostRedisplay();
       break;
     case GLUT_KEY_RIGHT:
-      if (fmod(fabs(eye.z), 14.0) == 0.0 && eye.x < 140)
+      if (fmod(fabs(hummer.position.z), 14.0) == 0.0 && fmod(fabs(hummer.position.x), 14.0) == 0.0)
       {
-        eye.x += change;
-        hummer.position.x += change;
+        hummer.rotation = -90;
       }
-
-      glutPostRedisplay();
+      // glutPostRedisplay();
       break;
     default:
       viewState = key;
@@ -303,7 +406,7 @@ void reshape(int w, int h)
 
 void init(void)
 {
-  glClearColor(0.0f, 0.0f, 0.075f, 1.0f);
+  glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
   glClearDepth(1.0f);
   glEnable(GL_DEPTH_TEST);
   glDepthFunc(GL_LESS);
@@ -341,13 +444,13 @@ int main(int argc, char **argv)
   glutInitWindowSize(WindowWidth, WindowHeight);
   WindowID = glutCreateWindow(PROGRAM_TITLE);
   init();
-  glutDisplayFunc(display);
-  glutIdleFunc(display);
-  glutReshapeFunc(reshape);
-
   glutMouseFunc(mouseControl);
   glutSpecialFunc(&specialKeyControl);
   glutKeyboardFunc(&keyboardControl);
+
+  glutDisplayFunc(display);
+  glutIdleFunc(display);
+  glutReshapeFunc(reshape);
 
   glutMainLoop();
   return 0; /* We'll never be here.*/

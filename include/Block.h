@@ -87,8 +87,7 @@ void drawBlock(Vector topLeft, Vector bottomRight, std::vector<int> buildings,
   for (unsigned int i = 0; i < buildings.size(); i++) {
     glLoadIdentity();
     glTranslatef(x_mid + randomPositions[i].x, elevation, z_mid + randomPositions[i].z);
-    drawBuilding(buildings[i], spin);
-    
+    drawBuilding(buildings[i], spin); 
   }
 }
 #endif // BLOCK_H
