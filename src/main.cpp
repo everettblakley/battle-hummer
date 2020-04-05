@@ -27,7 +27,7 @@
 using std::vector;
 
 //****** GLOBAL VARIABLES - DO NOT DELETE WITHOUT AGREEMENT ******************
-static float fieldOfView = 165.0f;
+static float fieldOfView = 45.0f;
 static Vector eye = Vector(0.0, 2.0, 0.0);
 static Vector lookat = Vector();
 static Vector up = Vector({0.0, 1.0, 0.0});
@@ -45,7 +45,7 @@ vector<int> buildingTypes[400];
 vector<Vector> randomPositions[400];
 
 Hummer hummer = Hummer();
-int defaultViewState = GLUT_KEY_F4;
+int defaultViewState = GLUT_KEY_F1;
 int viewState = defaultViewState;
 
 float offset = 5.0f;
@@ -57,31 +57,23 @@ void getViewState(void)
   switch (viewState)
   {
   /* Look Forward (default) */
-  case GLUT_KEY_F1:
+  case GLUT_KEY_F1 || GLUT_KEY_F4:
     eye = Vector(hummer.position.x, 1.5f, hummer.position.z);
-    lookat = (Vector(hummer.angle) * -100) + eye;
+    lookat = (Vector(hummer.angle) * 100.0) + eye;
     up = Vector({0.0, 1.0, 0.0});
     break;
   /* Look right*/
   case GLUT_KEY_F2:
     eye = Vector(hummer.position.x, 2.0f, hummer.position.z);
-    lookat = (Vector(hummer.angle + 90) * 100) + eye;
+    lookat = (Vector(hummer.angle - 90.0f) * 100.0) + eye;
     up = Vector({0.0, 1.0, 0.0});
     break;
   /* Look left */
   case GLUT_KEY_F3:
     eye = Vector(hummer.position.x, 2.0f, hummer.position.z);
-    lookat = (Vector(hummer.angle - 90) * 100) + eye;
+    lookat = (Vector(hummer.angle + 90.0f) * 100.0) + eye;
     up = Vector({0.0, 1.0, 0.0});
     break;
-  /* Top down, for now */
-  case GLUT_KEY_F4:
-  {
-    lookat = hummer.position;
-    up = Vector({0.0, 0.0, -1.0});
-    eye = Vector({hummer.position.x, 20, hummer.position.z});
-    break;
-  }
   /* Look at truck from back right (near) */
   case GLUT_KEY_F5:
   {
@@ -146,6 +138,14 @@ void getViewState(void)
     up = Vector({0.0, 1.0, 0.0});
     break;
   }
+  /* Top down, for now */
+  case 106:
+  {
+    lookat = hummer.position;
+    up = Vector({0.0, 0.0, -1.0});
+    eye = Vector({hummer.position.x, 20, hummer.position.z});
+    break;
+  }
   default:
     viewState = defaultViewState;
     break;
@@ -203,7 +203,7 @@ void drawDebugInformation(void)
   PrintString(GLUT_BITMAP_HELVETICA_12, truckPositionString);
 
   char truckAngleString[150];
-  sprintf(truckAngleString, "Truck Angle: %.2f degrees, sin(angle): %.1f, cos(angle): %1.f", hummer.angle, sin(hummer.angle), cos(hummer.angle));
+  sprintf(truckAngleString, "Truck Angle: %.2f degrees, sin(angle): %.1f, cos(angle): %1.f", hummer.angle, sin(toRadians(hummer.angle)), cos(toRadians(hummer.angle)));
   glRasterPos2i(10, WindowHeight - 100);
   PrintString(GLUT_BITMAP_HELVETICA_12, truckAngleString);
 
@@ -388,6 +388,7 @@ void specialKeyControl(int key, int x, int y)
       break;
     }
   }
+  getViewState();
 }
 
 void reshape(int w, int h)
