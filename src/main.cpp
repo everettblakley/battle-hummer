@@ -15,7 +15,7 @@
 #include <GL/glut.h>
 #include <GL/glu.h>
 #include <time.h>
-#include <math.h>
+#include <cmath>
 
 #include "Vector.h"
 #include "Block.h"
