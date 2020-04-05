@@ -222,8 +222,8 @@ void keyboardControl(unsigned char key, int x, int y)
       {
         eye.x = 0.0;
         eye.z = 0.0;
-        hummer.position.x = 0;
-        hummer.position.z = 0;
+        hummer.position.x = 0.0;
+        hummer.position.z = 0.0;
       }
       break;
     case 119:
@@ -342,6 +342,7 @@ int main(int argc, char **argv)
   WindowID = glutCreateWindow(PROGRAM_TITLE);
   init();
   glutDisplayFunc(display);
+  glutIdleFunc(display);
   glutReshapeFunc(reshape);
 
   glutMouseFunc(mouseControl);
