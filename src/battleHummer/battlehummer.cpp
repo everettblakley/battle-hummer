@@ -13,6 +13,7 @@
 #include <GL/gl.h>
 #include <GL/glut.h>
 #include <GL/glu.h>
+#include <time.h>
 
 #include "Vector.h"
 #include "Block.h"
@@ -44,7 +45,7 @@ void setProjection(void)
   gluPerspective(fieldOfView, (GLfloat)WindowWidth / (GLfloat)WindowWidth, 0.1f, 70.0f);
   gluLookAt(eye.x, eye.y, eye.z,
             eye.x, -5.0f, eye.z -50,
-            0.0, 1.0, 0.0); 
+            0.0, 1.0, 0.0);
 }
 
 void display(void)
@@ -72,7 +73,7 @@ void display(void)
       glBegin(GL_LINES);
         glVertex3f(-140 + (i * 14.0), 0.05, -140);
         glVertex3f(-140 + (i * 14.0), 0.05, 140);
-  
+
         glVertex3f(-140, 0.05, -140 + (i * 14.0));
         glVertex3f(140, 0.05, -140 + (i * 14.0));
       glEnd();
@@ -83,10 +84,10 @@ void display(void)
   glLoadIdentity();
   for (int i = 0; i < 20; i ++) {
     for (int j = 0; j < 20; j++) {
-      Vector v = {-138 + (14 * i), -138 + (14 * j)};
+      Vector v({-138 + (14 * i), -138 + (14 * j)});
       glLoadIdentity();
-      drawBlock(v, {v.x + 10, v.z + 10}, 
-                buildingTypes[i * 19 + j], randomPositions[i * 19 + j], 
+      drawBlock(v, {v.x + 10, v.z + 10},
+                buildingTypes[i * 19 + j], randomPositions[i * 19 + j],
                 AntennaRotation, 0.25);
     }
   }
@@ -102,7 +103,7 @@ void display(void)
     sprintf(lookatString, "-Paused-      Press P to resume");
     glRasterPos2i(5, 5);
     PrintString(GLUT_BITMAP_TIMES_ROMAN_24, lookatString);
-  }  
+  }
 
   glFlush();
   glutSwapBuffers();
@@ -144,7 +145,7 @@ void keyboardControl(unsigned char key, int x, int y)
     paused = !paused;
     AntennaSpeed = 1.75 - AntennaSpeed;
   }
-  
+
   if (!paused) {
     switch (key)
     {

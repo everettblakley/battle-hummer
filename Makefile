@@ -1,7 +1,7 @@
 # Credit to http://www.partow.net/programming/makefile/index.html for the Makefile
 
 CXX      := -g++
-CXXFLAGS := -Wall -Wextra 
+CXXFLAGS := -Wall -Wextra
 LDFLAGS  := -L/usr/lib -lstdc++ -lm -lX11 -lXi -lXmu -lglut -lGL -lGLU
 BUILD    := ./build
 OBJ_DIR  := $(BUILD)/objects
@@ -47,7 +47,7 @@ BATTLEHUMMER_OBJS    := $(BATTLEHUMMER_SRC:%.cpp=$(OBJ_DIR)/%.o)
 $(APP_DIR)/$(BATTLEHUMMER_TARGET): $(BATTLEHUMMER_OBJS)
 	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(BATTLEHUMMER_TARGET) $^ $(LDFLAGS)
-	
+
 battleHummer: build $(APP_DIR)/$(BATTLEHUMMER_TARGET)
 	$(APP_DIR)/$(BATTLEHUMMER_TARGET)
 
@@ -62,7 +62,7 @@ BLOCKS_OBJS    := $(BLOCKS_SRC:%.cpp=$(OBJ_DIR)/%.o)
 $(APP_DIR)/$(BLOCKS_TARGET): $(BLOCKS_OBJS)
 	@mkdir -p $(@D)
 	$(CXX) $(CXXFLAGS) -o $(APP_DIR)/$(BLOCKS_TARGET) $^ $(LDFLAGS)
-	
+
 blocks: build $(APP_DIR)/$(BLOCKS_TARGET)
 	$(APP_DIR)/$(BLOCKS_TARGET)
 
@@ -86,8 +86,8 @@ HUMMER_DIR 		:= src/hummer
 HUMMER_TARGET := hummer
 HUMMER_SRC 		:= \
 	$(wildcard $(HUMMER_DIR)/*.cpp) \
-	$(UTILS) 
-	
+	$(UTILS)
+
 HUMMER_OBJS 	:= $(HUMMER_SRC:%.cpp=$(OBJ_DIR)/%.o)
 $(APP_DIR)/$(HUMMER_TARGET): $(HUMMER_OBJS)
 	@mkdir -p $(@D)
@@ -101,8 +101,8 @@ BUILDING_DIR 		:= src/buildings
 BUILDING_TARGET := buildings
 BUILDING_SRC 		:= \
 	$(wildcard $(BUILDING_DIR)/*.cpp) \
-	$(UTILS) 
-	
+	$(UTILS)
+
 BUILDING_OBJS 	:= $(BUILDING_SRC:%.cpp=$(OBJ_DIR)/%.o)
 $(APP_DIR)/$(BUILDING_TARGET): $(BUILDING_OBJS)
 	@mkdir -p $(@D)
@@ -117,11 +117,11 @@ build:
 	@mkdir -p $(APP_DIR)
 	@mkdir -p $(OBJ_DIR)
 
-debug: CXXFLAGS += -DDEBUG -g
-debug: all
+Debug: CXXFLAGS += -DDEBUG -g
+Debug: all
 
-release: CXXFLAGS += -O2
-release: all
+Delease: CXXFLAGS += -O2
+Release: all
 
 clean:
 	-@rm -rvf $(OBJ_DIR)/*

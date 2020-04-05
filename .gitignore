@@ -10,6 +10,9 @@
 # Unignore all dirs
 !*/
 
-# Ignore object fiels
+# Ignore object files
 **/*.o
 **/*.a
+
+# Ignore executables
+*.exe

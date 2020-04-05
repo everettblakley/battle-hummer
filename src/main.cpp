@@ -10,9 +10,12 @@
 #include <iostream>
 #include <stdlib.h>
 #include <stdio.h>
+#include <vector>
 #include <GL/gl.h>
 #include <GL/glut.h>
 #include <GL/glu.h>
+#include <time.h>
+#include <math.h>
 
 #include "Vector.h"
 #include "Block.h"
@@ -98,18 +101,17 @@ void getViewState(void)
   }
 }
 
-
 void setProjection(void)
 {
   glMatrixMode(GL_PROJECTION);
   glLoadIdentity();
   gluPerspective(fieldOfView, (GLfloat)WindowWidth / (GLfloat)WindowWidth, 0.1f, 70.0f);
 
-  // getViewState();
+  getViewState();
 
   gluLookAt(eye.x, eye.y, eye.z,
             eye.x, 0.0, eye.z - 50,
-            0.0, 1.0, 0.0); 
+            0.0, 1.0, 0.0);
 }
 
 void display(void)
@@ -120,15 +122,17 @@ void display(void)
 
   // Draw the Streets: Map Base and Traffic Lines
   drawStreets();
-
+  
   // Draw the Blocks
   glLoadIdentity();
-  for (int i = 0; i < 20; i ++) {
-    for (int j = 0; j < 20; j++) {
-      Vector v = {-138 + (14 * i), -138 + (14 * j)};
+  for (int i = 0; i < 20; i++)
+  {
+    for (int j = 0; j < 20; j++)
+    {
+      Vector v({-138 + (14 * i), -138 + (14 * j)});
       glLoadIdentity();
-      drawBlock(v, {v.x + 10, v.z + 10}, 
-                buildingTypes[i * 19 + j], randomPositions[i * 19 + j], 
+      drawBlock(v, {v.x + 10, v.z + 10},
+                buildingTypes[i * 19 + j], randomPositions[i * 19 + j],
                 AntennaRotation, 0.25);
     }
   }
@@ -140,7 +144,8 @@ void display(void)
   hummer.draw();
 
   // Handle Pausing
-  if (paused) {
+  if (paused)
+  {
     glLoadIdentity();
     glMatrixMode(GL_PROJECTION);
     glLoadIdentity();
@@ -150,7 +155,7 @@ void display(void)
     sprintf(lookatString, "-Paused-      Press P to resume, ESC to quit");
     glRasterPos2i(5, 5);
     PrintString(GLUT_BITMAP_TIMES_ROMAN_24, lookatString);
-  }  
+  }
 
   glFlush();
   glutSwapBuffers();
@@ -163,23 +168,24 @@ void display(void)
 
 void mouseControl(int button, int state, int x, int y)
 {
-  if (!paused) {
+  if (!paused)
+  {
     switch (button)
     {
-      case 3:
-        if (state == GLUT_DOWN)
-        {
-          fieldOfView += 5.0f;
-          printf("%f\n", fieldOfView);
-        }
-        break;
-      case 4:
-        if (state == GLUT_DOWN)
-        {
-          fieldOfView -= 5.0f;
-          printf("%f\n", fieldOfView);
-        }
-        break;
+    case 3:
+      if (state == GLUT_DOWN)
+      {
+        fieldOfView += 5.0f;
+        printf("%f\n", fieldOfView);
+      }
+      break;
+    case 4:
+      if (state == GLUT_DOWN)
+      {
+        fieldOfView -= 5.0f;
+        printf("%f\n", fieldOfView);
+      }
+      break;
     default:
       printf("Mouse clicked %d\n", button);
       break;
@@ -189,39 +195,43 @@ void mouseControl(int button, int state, int x, int y)
 
 void keyboardControl(unsigned char key, int x, int y)
 {
-  if (key == 27) {
+  if (key == 27)
+  {
     glutDestroyWindow(WindowID);
     exit(1);
   }
 
-  if (key == 'p') {
+  if (key == 'p')
+  {
     paused = !paused;
     AntennaSpeed = 1.75 - AntennaSpeed;
   }
-  
-  if (!paused) {
+
+  if (!paused)
+  {
     switch (key)
     {
-      case 97: // Drive the hummer forward: z
-        // hummer.move(-1);
-        break;
-      case 113: // Turn the hummer to the left
-        // hummer.rotation = -90;
-        break;
-      case 114: // Return the hummer to 0,0 only when at the boundary: r
-        if (eye.x == -140.0 || eye.x == 140.0 || eye.z == -140.0 || eye.z == 140.0) {
-          eye.x = 0.0;
-          eye.z = 0.0;
-          hummer.position.x = 0;
-          hummer.position.z = 0;
-        }
-        break;
-      case 119:
-        // hummer.rotation = 90;
-        break;
-      case 122: // Drive the hummer forward: z
-        // hummer.move(1);
-        break;
+    case 97: // Drive the hummer forward: z
+      // hummer.move(-1);
+      break;
+    case 113: // Turn the hummer to the left
+      // hummer.rotation = -90;
+      break;
+    case 114: // Return the hummer to 0,0 only when at the boundary: r
+      if (eye.x == -140.0 || eye.x == 140.0 || eye.z == -140.0 || eye.z == 140.0)
+      {
+        eye.x = 0.0;
+        eye.z = 0.0;
+        hummer.position.x = 0;
+        hummer.position.z = 0;
+      }
+      break;
+    case 119:
+      // hummer.rotation = 90;
+      break;
+    case 122: // Drive the hummer forward: z
+      // hummer.move(1);
+      break;
 
     default:
       printf("Key pressed: %d\n", key);
@@ -230,38 +240,42 @@ void keyboardControl(unsigned char key, int x, int y)
   }
 }
 
-
 void specialKeyControl(int key, int x, int y)
 {
-  if (!paused) {
+  if (!paused)
+  {
     float change = 3.5f;
     switch (key)
     {
     case GLUT_KEY_UP:
-      if (fmod(fabs(eye.x), 14.0) == 0.0 && eye.z > -140) {
-          eye.z -= change;
-          hummer.position.z -= change;
+      if (fmod(fabs(eye.x), 14.0) == 0.0 && eye.z > -140)
+      {
+        eye.z -= change;
+        hummer.position.z -= change;
       }
       glutPostRedisplay();
       break;
     case GLUT_KEY_DOWN:
-      if (fmod(fabs(eye.x), 14.0) == 0.0 && eye.z < 140) {
-          eye.z += change;
-          hummer.position.z += change;
+      if (fmod(fabs(eye.x), 14.0) == 0.0 && eye.z < 140)
+      {
+        eye.z += change;
+        hummer.position.z += change;
       }
       glutPostRedisplay();
       break;
     case GLUT_KEY_LEFT:
-      if (fmod(fabs(eye.z), 14.0) == 0.0 && eye.x > -140) {
-          eye.x -= change;
-          hummer.position.x -= change;
+      if (fmod(fabs(eye.z), 14.0) == 0.0 && eye.x > -140)
+      {
+        eye.x -= change;
+        hummer.position.x -= change;
       }
       glutPostRedisplay();
       break;
     case GLUT_KEY_RIGHT:
-      if (fmod(fabs(eye.z), 14.0) == 0.0 && eye.x < 140) {
-          eye.x += change;
-          hummer.position.x += change;
+      if (fmod(fabs(eye.z), 14.0) == 0.0 && eye.x < 140)
+      {
+        eye.x += change;
+        hummer.position.x += change;
       }
 
       glutPostRedisplay();
@@ -273,7 +287,6 @@ void specialKeyControl(int key, int x, int y)
     }
   }
 }
-
 
 void reshape(int w, int h)
 {
@@ -287,7 +300,6 @@ void reshape(int w, int h)
 
   setProjection();
 }
-
 
 void init(void)
 {
@@ -325,18 +337,14 @@ int main(int argc, char **argv)
   }
 
   glutInit(&argc, argv);
-  int initial_width = glutGet(GLUT_WINDOW_WIDTH) | WindowWidth;
-  int initial_height = glutGet(GLUT_WINDOW_HEIGHT) | WindowHeight;
-  glutInitDisplayMode(GLUT_SINGLE | GLUT_RGBA | GLUT_DEPTH);
-  glutInitWindowSize(initial_width, initial_height);
+  glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGBA | GLUT_DEPTH);
+  glutInitWindowSize(WindowWidth, WindowHeight);
   WindowID = glutCreateWindow(PROGRAM_TITLE);
-
   init();
   glutDisplayFunc(display);
-  glutIdleFunc(display);
   glutReshapeFunc(reshape);
 
-  glutMouseFunc(&mouseControl);
+  glutMouseFunc(mouseControl);
   glutSpecialFunc(&specialKeyControl);
   glutKeyboardFunc(&keyboardControl);
 

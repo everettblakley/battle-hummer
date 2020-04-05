@@ -30,8 +30,8 @@ int BlockSize = 5;
 
 int GroundSize = 20;
 
-vector<float> xCoords = {-20.0f, -10.0f, 0.0f, 10.0f, 20.0f};
-vector<float> zCoords = {-20.0f, -10.0f, 0.0f, 20.0f};
+vector<float> xCoords({-20.0f, -10.0f, 0.0f, 10.0f, 20.0f});
+vector<float> zCoords({-20.0f, -10.0f, 0.0f, 20.0f});
 
 vector<int> buildingTypes[5];
 vector<Vector> randomPositions[5];

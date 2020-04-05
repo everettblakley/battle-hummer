@@ -1,0 +1,112 @@
+# depslib dependency file v1.0
+1586032519 source:c:\users\evere\projects\battle-hummer\src\cartest.cpp
+	<GL/glut.h>
+	<stdlib.h>
+	<stdio.h>
+	<stdlib.h>
+	<GL/glut.h>
+	<math.h>
+	<string.h>
+
+1586032519 source:c:\users\evere\projects\battle-hummer\src\buildings\buildings.cpp
+	<stdio.h>
+	<stdlib.h>
+	<GL/gl.h>
+	<GL/glu.h>
+	<GL/glut.h>
+	<math.h>
+	<string.h>
+	"Building.h"
+
+1586032519 c:\users\evere\projects\battle-hummer\include\building.h
+	<GL/gl.h>
+	<GL/glu.h>
+	<GL/glut.h>
+
+1586032519 source:c:\users\evere\projects\battle-hummer\src\hummer\hummer.cpp
+	"Hummer.h"
+
+1586032519 c:\users\evere\projects\battle-hummer\include\hummer.h
+	"Vector.h"
+	<GL/glut.h>
+
+1586032519 c:\users\evere\projects\battle-hummer\include\vector.h
+	<math.h>
+	<stdio.h>
+	"Utils.h"
+
+1586032519 c:\users\evere\projects\battle-hummer\include\utils.h
+	<string.h>
+	<GL/glut.h>
+	<math.h>
+
+1586032519 source:c:\users\evere\projects\battle-hummer\src\hummer\hummertest.cpp
+	<stdio.h>
+	<stdlib.h>
+	<GL/gl.h>
+	<GL/glu.h>
+	<GL/glut.h>
+	<math.h>
+	<string.h>
+	"Hummer.h"
+
+1586032519 source:c:\users\evere\projects\battle-hummer\src\utils.cpp
+	<Utils.h>
+
+1586032519 source:c:\users\evere\projects\battle-hummer\src\viewing\viewingtest.cpp
+	<iostream>
+	<stdlib.h>
+	<stdio.h>
+	<cstdlib>
+	<cmath>
+	<time.h>
+	<GL/gl.h>
+	<GL/glut.h>
+	<GL/glu.h>
+	"Utils.h"
+	"Vector.h"
+	"Hummer.h"
+
+1586038310 source:c:\users\evere\projects\battle-hummer\src\battlehummer\battlehummer.cpp
+	<iostream>
+	<stdlib.h>
+	<stdio.h>
+	<GL/gl.h>
+	<GL/glut.h>
+	<GL/glu.h>
+	<time.h>
+	"Vector.h"
+	"Block.h"
+
+1586032519 c:\users\evere\projects\battle-hummer\include\block.h
+	<GL/gl.h>
+	<GL/glut.h>
+	<GL/glu.h>
+	<cstdlib>
+	<vector>
+	"Vector.h"
+	"Utils.h"
+	"Building.h"
+
+1586057260 source:c:\users\evere\projects\battle-hummer\src\main.cpp
+	<iostream>
+	<stdlib.h>
+	<stdio.h>
+	<vector>
+	<GL/gl.h>
+	<GL/glut.h>
+	<GL/glu.h>
+	<time.h>
+	<math.h>
+	"Vector.h"
+	"Block.h"
+	"Utils.h"
+	"Hummer.h"
+	"Streets.h"
+
+1586032519 c:\users\evere\projects\battle-hummer\include\streets.h
+	<GL/gl.h>
+	<GL/glut.h>
+	<GL/glu.h>
+	<vector>
+
