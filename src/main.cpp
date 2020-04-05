@@ -48,7 +48,7 @@ Hummer hummer = Hummer();
 int defaultViewState = GLUT_KEY_F4;
 int viewState = defaultViewState;
 
-float offset = 15.0f;
+float offset = 5.0f;
 
 bool displayDebugInformation = false;
 
@@ -118,7 +118,7 @@ void getViewState(void)
   case GLUT_KEY_F9:
   {
     lookat = hummer.position;
-    eye = Vector(hummer.position.x + 2.0 * offset, 2.0 * offset, hummer.position.z + 2.0 * offset);
+    eye = Vector(hummer.position.x + 3.0 * offset, 3.0 * offset, hummer.position.z + 3.0 * offset);
     up = Vector({0.0, 1.0, 0.0});
     break;
   }
@@ -126,7 +126,7 @@ void getViewState(void)
   case GLUT_KEY_F10:
   {
     lookat = hummer.position;
-    eye = Vector(hummer.position.x + 2.0 * offset, 2.0 * offset, hummer.position.z - 2.0 * offset);
+    eye = Vector(hummer.position.x + 3.0 * offset, 3.0 * offset, hummer.position.z - 3.0 * offset);
     up = Vector({0.0, 1.0, 0.0});
     break;
   }
@@ -134,7 +134,7 @@ void getViewState(void)
   case GLUT_KEY_F11:
   {
     lookat = hummer.position;
-    eye = Vector(hummer.position.x - 2.0 * offset, 2.0 * offset, hummer.position.z - 2.0 * offset);
+    eye = Vector(hummer.position.x - 3.0 * offset, 3.0 * offset, hummer.position.z - 3.0 * offset);
     up = Vector({0.0, 1.0, 0.0});
     break;
   }
@@ -142,7 +142,7 @@ void getViewState(void)
   case GLUT_KEY_F12:
   {
     lookat = hummer.position;
-    eye = Vector(hummer.position.x - 2.0 * offset, 2.0 * offset, hummer.position.z + 2.0 * offset);
+    eye = Vector(hummer.position.x - 3.0 * offset, 3.0 * offset, hummer.position.z + 3.0 * offset);
     up = Vector({0.0, 1.0, 0.0});
     break;
   }
@@ -202,8 +202,8 @@ void drawDebugInformation(void)
   glRasterPos2i(10, WindowHeight - 84);
   PrintString(GLUT_BITMAP_HELVETICA_12, truckPositionString);
 
-  char truckAngleString[50];
-  sprintf(truckAngleString, "Truck Angle: %.2f degrees", hummer.angle);
+  char truckAngleString[150];
+  sprintf(truckAngleString, "Truck Angle: %.2f degrees, sin(angle): %.1f, cos(angle): %1.f", hummer.angle, sin(hummer.angle), cos(hummer.angle));
   glRasterPos2i(10, WindowHeight - 100);
   PrintString(GLUT_BITMAP_HELVETICA_12, truckAngleString);
 
@@ -230,7 +230,6 @@ void display(void)
   glLoadIdentity();
 
   // Draw the Streets: Map Base and Traffic Lines
-  // glRotatef(180, 1, 0, 0);
   drawStreets();
 
   // Draw the Blocks
@@ -331,18 +330,18 @@ void keyboardControl(unsigned char key, int x, int y)
       hummer.move(1);
       break;
     case 113: // Q: Turn the Hummer to the Left
-      hummer.rotation = 90;
+      hummer.rotation = 90.0;
       break;
     case 114: // R: Return the Hummer to the origin from the boundary
       if (hummer.position.x == -140.0 || hummer.position.x == 140.0 || hummer.position.z == -140.0 || hummer.position.z == 140.0)
       {
         hummer.position.x = 0.0;
         hummer.position.z = 0.0;
-        hummer.angle = 0.0;
+        hummer.angle = 180.0;
       }
       break;
     case 119: // W: Turn the Hummer to the Right
-      hummer.rotation = -90;
+      hummer.rotation = -90.0;
       break;
     case 122: // Z: Drive the Hummer Backward
       hummer.move(-1);
@@ -372,14 +371,14 @@ void specialKeyControl(int key, int x, int y)
     case GLUT_KEY_LEFT:
       if (fmod(fabs(hummer.position.z), 14.0) == 0.0 && fmod(fabs(hummer.position.x), 14.0) == 0.0)
       {
-        hummer.rotation = 90;
+        hummer.rotation = 90.0;
       }
       // glutPostRedisplay();
       break;
     case GLUT_KEY_RIGHT:
       if (fmod(fabs(hummer.position.z), 14.0) == 0.0 && fmod(fabs(hummer.position.x), 14.0) == 0.0)
       {
-        hummer.rotation = -90;
+        hummer.rotation = -90.0;
       }
       // glutPostRedisplay();
       break;

@@ -13,6 +13,8 @@
 
 #define PI 3.1415926535897932384626433832795
 
+float toRadians(float angle);
+
 void PrintString(void *font, char *str);
 
 void drawCube(float scaleX = 1.0, float scaleY = 1.0, float scaleZ = 1.0);

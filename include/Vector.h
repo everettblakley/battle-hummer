@@ -54,15 +54,15 @@ public:
   // Construct a vector in 2D from angle
   Vector(float angle)
   {
-    x = sin(angle * PI / 180);
-    z = -cos(angle * PI / 180);
+    x = -sin(angle * PI / 180);
+    z = cos(angle * PI / 180);
     y = 0.0;
   }
 
   Vector(int angle)
   {
-    x = sin(angle * PI / 180);
-    z = -cos(angle * PI / 180);
+    x = -sin(angle * PI / 180);
+    z = cos(angle * PI / 180);
     y = 0.0;
   }
 

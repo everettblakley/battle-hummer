@@ -8,6 +8,7 @@
 #define HUMMER_H
 
 #include "Vector.h"
+#include "Utils.h"
 #include <math.h>
 #include <GL/glut.h>
 
@@ -26,28 +27,32 @@ public:
 
   void move(int direction)
   {
+    float rad = toRadians(angle - 90);
     if (direction == 1 || direction == -1)
     {
-      if (fmod(fabs(angle), 360.0) == 0.0)
+      if (sin(rad) == -1.0) // Facing Pos-Z
       {
         if (direction == 1 && position.z != 140.0)
           position.z += 3.5;
         else if (direction == -1 && position.z != -140.0)
           position.z -= 3.5;
       } 
-      else if (fmod(fabs(angle), 180.0) == 0.0) {
+      else if (sin(rad) == 1.0) // Facing Neg-Z
+      { 
         if (direction == 1 && position.z != -140.0)
           position.z -= 3.5;
         else if (direction == -1 && position.z != 140.0)
           position.z += 3.5;
       }
-      else if (fmod(fabs(angle), 270.0) == 0.0) {
+      else if (cos(rad) == -1.0) // Facing Neg-X
+      {
         if (direction == 1 && position.x != -140.0)
           position.x -= 3.5;
         else if (direction == -1 && position.x != 140.0)
           position.x += 3.5;
       }
-      else if (fmod(fabs(angle), 90.0) == 0.0) {
+      else if (cos(rad) == 1.0) // Facing Pos-X
+      {
         if (direction == 1 && position.x != 140.0)
           position.x += 3.5;
         else if (direction == -1 && position.x != -140.0)

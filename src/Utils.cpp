@@ -6,6 +6,11 @@
 
 #include <Utils.h>
 
+float toRadians(float angle)
+{
+  return angle * PI / 180.0;
+}
+
 void PrintString(void *font, char *str)
 {
   int i, len = strlen(str);
