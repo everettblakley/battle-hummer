@@ -9,7 +9,7 @@
 
 #include "Vector.h"
 #include "Utils.h"
-#include <math.h>
+#include <cmath>
 #include <GL/glut.h>
 
 class Hummer
@@ -30,28 +30,28 @@ public:
     float rad = toRadians(angle - 90);
     if (direction == 1 || direction == -1)
     {
-      if (sin(rad) == -1.0) // Facing Pos-Z
+      if (compare(sin(rad), -1.0)) // Facing Pos-Z
       {
         if (direction == 1 && position.z != 140.0)
           position.z += 3.5;
         else if (direction == -1 && position.z != -140.0)
           position.z -= 3.5;
-      } 
-      else if (sin(rad) == 1.0) // Facing Neg-Z
-      { 
+      }
+      else if (compare(sin(rad), 1.0)) // Facing Neg-Z
+      {
         if (direction == 1 && position.z != -140.0)
           position.z -= 3.5;
         else if (direction == -1 && position.z != 140.0)
           position.z += 3.5;
       }
-      else if (cos(rad) == -1.0) // Facing Neg-X
+      else if (compare(cos(rad), -1.0)) // Facing Neg-X
       {
         if (direction == 1 && position.x != -140.0)
           position.x -= 3.5;
         else if (direction == -1 && position.x != 140.0)
           position.x += 3.5;
       }
-      else if (cos(rad) == 1.0) // Facing Pos-X
+      else if (compare(cos(rad), 1.0)) // Facing Pos-X
       {
         if (direction == 1 && position.x != 140.0)
           position.x += 3.5;

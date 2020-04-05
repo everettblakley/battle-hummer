@@ -26,16 +26,18 @@
 1586032519 source:c:\users\evere\projects\battle-hummer\src\hummer\hummer.cpp
 	"Hummer.h"
 
-1586032519 c:\users\evere\projects\battle-hummer\include\hummer.h
+1586129132 c:\users\evere\projects\battle-hummer\include\hummer.h
 	"Vector.h"
+	"Utils.h"
+	<cmath>
 	<GL/glut.h>
 
-1586032519 c:\users\evere\projects\battle-hummer\include\vector.h
-	<math.h>
+1586128709 c:\users\evere\projects\battle-hummer\include\vector.h
+	<cmath>
 	<stdio.h>
 	"Utils.h"
 
-1586032519 c:\users\evere\projects\battle-hummer\include\utils.h
+1586127648 c:\users\evere\projects\battle-hummer\include\utils.h
 	<string.h>
 	<GL/glut.h>
 	<math.h>
@@ -50,7 +52,7 @@
 	<string.h>
 	"Hummer.h"
 
-1586032519 source:c:\users\evere\projects\battle-hummer\src\utils.cpp
+1586127648 source:c:\users\evere\projects\battle-hummer\src\utils.cpp
 	<Utils.h>
 
 1586032519 source:c:\users\evere\projects\battle-hummer\src\viewing\viewingtest.cpp
@@ -78,7 +80,7 @@
 	"Vector.h"
 	"Block.h"
 
-1586032519 c:\users\evere\projects\battle-hummer\include\block.h
+1586127648 c:\users\evere\projects\battle-hummer\include\block.h
 	<GL/gl.h>
 	<GL/glut.h>
 	<GL/glu.h>
@@ -88,7 +90,7 @@
 	"Utils.h"
 	"Building.h"
 
-1586057260 source:c:\users\evere\projects\battle-hummer\src\main.cpp
+1586128711 source:c:\users\evere\projects\battle-hummer\src\main.cpp
 	<iostream>
 	<stdlib.h>
 	<stdio.h>
@@ -97,14 +99,14 @@
 	<GL/glut.h>
 	<GL/glu.h>
 	<time.h>
-	<math.h>
+	<cmath>
 	"Vector.h"
 	"Block.h"
 	"Utils.h"
 	"Hummer.h"
 	"Streets.h"
 
-1586032519 c:\users\evere\projects\battle-hummer\include\streets.h
+1586127648 c:\users\evere\projects\battle-hummer\include\streets.h
 	<GL/gl.h>
 	<GL/glut.h>
 	<GL/glu.h>
