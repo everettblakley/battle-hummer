@@ -279,6 +279,7 @@ void display(void)
 
 void mouseControl(int button, int state, int x, int y)
 {
+  int dummy = x; dummy += y;
   if (!paused)
   {
     switch (button)
@@ -305,6 +306,7 @@ void mouseControl(int button, int state, int x, int y)
 }
 void keyboardControl(unsigned char key, int x, int y)
 {
+  int dummy = x; dummy += y;
   if (key == 27) // Esc: Close program
   {
     glutDestroyWindow(WindowID);
@@ -355,6 +357,7 @@ void keyboardControl(unsigned char key, int x, int y)
 
 void specialKeyControl(int key, int x, int y)
 {
+  int dummy = x; dummy += y;
   if (!paused)
   {
     float change = 3.5f;
